@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How I work</title>
+<style>
+:root{--wf-bg:#f6f5f2;--wf-card:#ffffff;--wf-ink:#16181d;--wf-muted:#5b6170;--wf-rule:#e3e1dc;--wf-soft:#f0eee9;
+--wf-serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--wf-sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--wf-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+--ok:#15803d;--no:#dc2626;--lp:#6b7280;--edge:#64748b;--accent:#e2552b;--accent2:#c026d3;
+--c-start:#16181d;--c-understand:#2563eb;--c-think:#7c3aed;--c-decide:#b45309;--c-plan:#475569;--c-code:#15803d;--c-check:#ea580c;--c-lookup:#0f766e;--c-ai:#c026d3;--c-link:#6b7280;
+--shadow:0 1px 2px rgba(20,20,30,.05),0 8px 24px rgba(20,20,30,.06)}
+@media (prefers-color-scheme:dark){:root{--wf-bg:#111318;--wf-card:#1a1d24;--wf-ink:#eceef3;--wf-muted:#a0a6b4;--wf-rule:#2c313b;--wf-soft:#222631;
+--ok:#4ade80;--no:#f87171;--lp:#9ca3af;--edge:#94a3b8;--accent:#ff7a4d;--accent2:#e879f9;
+--c-start:#eceef3;--c-understand:#60a5fa;--c-think:#a78bfa;--c-decide:#fbbf24;--c-plan:#94a3b8;--c-code:#4ade80;--c-check:#fb923c;--c-lookup:#2dd4bf;--c-ai:#e879f9;--c-link:#9ca3af;
+--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}}
+html,body.wf{overflow-x:hidden}
+body.wf{margin:0;background:var(--wf-bg);color:var(--wf-ink);font:15px/1.55 var(--wf-sans);-webkit-font-smoothing:antialiased}
+body.wf .wrap.wf-wide{max-width:1360px !important;margin:0 auto;padding:22px clamp(14px,3vw,36px) 40px;box-sizing:border-box}
+body.wf a{color:var(--c-understand)}
+body.wf h1{font:600 clamp(28px,4vw,42px)/1.12 var(--wf-serif);letter-spacing:-.01em;margin:6px 0 8px}
+body.wf h2{font:600 22px/1.25 var(--wf-serif);margin:28px 0 12px}
+body.wf .kicker{font:600 12px var(--wf-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:0}
+body.wf .updated{font:12.5px var(--wf-sans);color:var(--wf-muted);margin:0 0 10px}
+body.wf .lede{font-size:17px;max-width:62ch;margin:0 0 6px}
+.wf-head{position:relative;padding:22px 24px 18px;border-radius:20px;background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 13%,var(--wf-card)),color-mix(in srgb,var(--c-think) 11%,var(--wf-card)) 55%,color-mix(in srgb,var(--c-lookup) 11%,var(--wf-card)));border:1px solid var(--wf-rule);box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden}
+.wf-head .wf-dots{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.wf-nav{position:sticky;top:0;z-index:20;display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 -6px 14px;padding:8px 6px;background:color-mix(in srgb,var(--wf-bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+body.wf .wf-nav a,body.wf .wf-flowtabs a,body.wf a.wf-card{color:var(--wf-ink)}
+body.wf .wf-nav a[aria-current=page]{color:var(--wf-bg)}
+.wf-nav a{font:600 14px var(--wf-sans);padding:8px 15px;border-radius:999px;color:var(--wf-ink);text-decoration:none;border:1px solid var(--wf-rule);background:var(--wf-card);transition:background .15s,border-color .15s}
+.wf-nav a:hover{border-color:var(--wf-muted)}
+.wf-nav a[aria-current=page]{background:var(--wf-ink);color:var(--wf-bg);border-color:var(--wf-ink)}
+.wf-chip{margin-left:auto;font:600 13px var(--wf-mono);padding:8px 14px;border-radius:999px;border:1.5px solid var(--accent);background:var(--wf-card);color:var(--wf-ink);cursor:pointer;box-shadow:var(--shadow)}
+.wf-chip.up{border-color:var(--no);color:var(--no);animation:wfpulse 1.2s ease-in-out 3}
+@keyframes wfpulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--no) 25%,transparent)}}
+.wf-view[hidden]{display:none}
+.wf-banner{font:14px/1.5 var(--wf-sans);border:1px solid var(--wf-rule);border-left:4px solid var(--ok);padding:10px 14px;border-radius:12px;margin:0 0 12px;background:var(--wf-card)}
+.wf-banner.draft{border-left:4px dashed var(--c-decide)}
+.wf-flowtabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:8px;scrollbar-width:thin}
+.wf-flowtabs a{white-space:nowrap;font:600 13.5px var(--wf-sans);padding:8px 13px;border-radius:12px;border:1px solid var(--wf-rule);background:var(--wf-card);text-decoration:none;color:var(--wf-ink)}
+.wf-flowtabs a small{font:500 11px var(--wf-mono);color:var(--wf-muted);margin-left:6px}
+.wf-flowtabs a[aria-current=true]{border-color:var(--wf-ink);box-shadow:inset 0 -3px 0 var(--accent)}
+.wf-legend{display:flex;gap:6px 8px;flex-wrap:wrap;align-items:center;font:12.5px var(--wf-sans);color:var(--wf-muted);margin:4px 0 10px}
+.wf-legend .sep{width:1px;height:18px;background:var(--wf-rule);margin:0 4px}
+.wf-legend .ln{display:inline-flex;align-items:center;gap:6px;font-family:var(--wf-mono);font-size:12px}
+.wf-legend .ln i{display:inline-block;width:24px;height:0;border-top:2.5px solid}
+.wf-cat{display:inline-flex;align-items:center;gap:6px;font:600 12.5px var(--wf-sans);padding:3px 10px 3px 4px;border-radius:999px;color:var(--wf-ink);background:color-mix(in srgb,var(--c) 12%,var(--wf-card));border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.wf-cat svg{width:20px;height:20px;flex:none;border-radius:50%;background:var(--c);padding:3px;box-sizing:border-box;fill:none;stroke:var(--wf-card);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wf-cat.mini{padding:3px;gap:0}
+.cat-start{--c:var(--c-start)}.cat-understand{--c:var(--c-understand)}.cat-think{--c:var(--c-think)}.cat-decide{--c:var(--c-decide)}.cat-plan{--c:var(--c-plan)}.cat-code{--c:var(--c-code)}.cat-check{--c:var(--c-check)}.cat-lookup{--c:var(--c-lookup)}.cat-ai{--c:var(--c-ai)}.cat-link{--c:var(--c-link)}
+.wf-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
+.wf-mapbox{position:relative}
+.wf-zoom{position:absolute;top:10px;right:10px;z-index:5;display:flex;gap:4px;background:var(--wf-card);border:1px solid var(--wf-rule);border-radius:12px;padding:4px;box-shadow:var(--shadow)}
+.wf-zoom button{font:600 14px var(--wf-sans);min-width:34px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--wf-ink);cursor:pointer}
+.wf-zoom button:hover{background:var(--wf-soft)}
+.wf-map{overflow:auto;border:1px solid var(--wf-rule);border-radius:18px;background-color:var(--wf-card);background-image:radial-gradient(color-mix(in srgb,var(--wf-muted) 22%,transparent) 1px,transparent 1.2px);background-size:22px 22px;box-shadow:var(--shadow);-webkit-overflow-scrolling:touch;max-height:calc(100vh - 120px)}
+.wf-map svg{display:block;width:100%;height:auto;min-width:1500px}
+.wf-map.zoomed svg{min-width:0;max-width:none}
+.wf-panel{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;border:1px solid var(--wf-rule);border-top:5px solid var(--c,var(--wf-ink));border-radius:18px;background:var(--wf-card);padding:16px 18px 18px;font:14.5px/1.55 var(--wf-sans);box-shadow:var(--shadow)}
+.wf-panel .tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.wf-panel h3{font:600 23px/1.2 var(--wf-serif);margin:10px 0 6px}
+.wf-panel p{margin:6px 0}
+.wf-panel h4{font:700 11.5px var(--wf-mono);text-transform:uppercase;letter-spacing:.07em;color:var(--wf-muted);margin:18px 0 6px}
+.wf-panel ul,.wf-panel ol{margin:0;padding-left:18px}
+.wf-panel li{margin:3px 0}
+.wf-tag{display:inline-block;font:600 11.5px var(--wf-mono);padding:3px 9px;border-radius:999px;border:1px solid var(--wf-rule);color:var(--wf-muted);background:var(--wf-card)}
+.wf-tag.own{border-color:color-mix(in srgb,var(--ok) 55%,transparent);color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,var(--wf-card))}
+.wf-tag.sug{border-style:dashed;border-color:var(--wf-muted)}
+.wf-btn{font:600 13.5px var(--wf-sans);padding:8px 13px;border-radius:10px;border:1px solid var(--wf-rule);background:var(--wf-card);color:var(--wf-ink);cursor:pointer;margin:3px 4px 3px 0;text-decoration:none;display:inline-block;transition:border-color .15s,transform .1s}
+.wf-btn:hover{border-color:var(--wf-ink)}
+.wf-btn:active{transform:translateY(1px)}
+.wf-btn.pri{background:var(--wf-ink);color:var(--wf-bg);border-color:var(--wf-ink)}
+.wf-next{display:flex;width:100%;text-align:left;align-items:center;gap:8px;font-weight:500;border-left:4px solid var(--c,var(--wf-rule))}
+.wf-next b{font:700 11.5px var(--wf-mono);text-transform:uppercase;letter-spacing:.03em;padding:2px 7px;border-radius:6px;background:var(--wf-soft)}
+.wf-next b.ok{color:var(--ok)}.wf-next b.no{color:var(--no)}.wf-next b.lp{color:var(--lp)}
+.wf-timer{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.wf-timer input{width:64px;font:600 15px var(--wf-mono);padding:7px;border:1px solid var(--wf-rule);border-radius:8px;background:var(--wf-bg);color:var(--wf-ink)}
+.wf-panel textarea,.wf-ta{width:100%;box-sizing:border-box;min-height:76px;font:14px var(--wf-sans);padding:10px;border:1px solid var(--wf-rule);border-radius:10px;background:var(--wf-bg);color:var(--wf-ink)}
+.wf-warn{margin:12px 0 4px;padding:11px 13px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c-decide) 45%,transparent);border-left:4px solid var(--c-decide);background:color-mix(in srgb,var(--c-decide) 9%,var(--wf-card));font-size:14px;line-height:1.55}
+.wf-warn b{display:block;font:700 11.5px var(--wf-mono);text-transform:uppercase;letter-spacing:.06em;color:color-mix(in srgb,var(--c-decide) 80%,var(--wf-ink));margin-bottom:4px}
+.wf-warn b::before{content:"\26A0\FE0E  "}
+.wf-ex{background:color-mix(in srgb,var(--c,var(--wf-ink)) 8%,var(--wf-card));border-left:3px solid var(--c,var(--wf-ink));border-radius:8px;padding:9px 12px;font-size:14px}
+svg .nd{cursor:pointer;outline:none}
+svg .nd .box{fill:var(--wf-card);stroke:var(--c);stroke-width:1.8;transition:stroke-width .12s}
+svg .nd .tint{fill:var(--c);opacity:.1;pointer-events:none}
+svg .nd.sug .box{stroke-dasharray:7 4}
+svg .nd.start .box,svg .nd.end .box{fill:var(--c-start);stroke:var(--c-start)}
+svg .nd.start .tint,svg .nd.end .tint{opacity:0}
+svg .nd.start text,svg .nd.end text{fill:var(--wf-card)}
+svg .nd.start .badge,svg .nd.end .badge{fill:var(--accent)}
+svg .nd:hover .box,svg .nd:focus-visible .box{stroke-width:3}
+svg .nd:focus-visible .ring{opacity:.6}
+svg .nd .ring{fill:none;stroke:var(--c);stroke-width:7;opacity:0;pointer-events:none}
+svg .nd.sel .ring{opacity:.28}
+svg .nd.sel .box{stroke-width:3.4}
+svg .nd.start.sel .ring,svg .nd.end.sel .ring{stroke:var(--accent);opacity:.5}
+svg .nd.trail .box{stroke-width:2.6}
+svg text{font-family:var(--wf-sans);fill:var(--wf-ink)}
+svg .t{font-size:15px;font-weight:650}
+svg .k{font:700 10.5px var(--wf-mono);letter-spacing:.07em;text-transform:uppercase;fill:color-mix(in srgb,var(--c) 78%,var(--wf-ink))}
+svg .nd.start .k,svg .nd.end .k{fill:color-mix(in srgb,var(--wf-card) 75%,transparent)}
+svg .b{font:600 11px var(--wf-mono);fill:var(--wf-muted)}
+svg .nd.start .b,svg .nd.end .b{fill:var(--wf-card)}
+svg .badge{fill:var(--c)}
+svg .ic{fill:none;stroke:var(--wf-card);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+svg .e{fill:none;stroke-width:2.2;stroke-linejoin:round}
+svg .e.ok{stroke:var(--ok)}
+svg .e.no{stroke:var(--no);stroke-dasharray:7 5}
+svg .e.lp{stroke:var(--lp);stroke-dasharray:2 5;stroke-linecap:round}
+svg .e.n{stroke:var(--edge)}
+svg .el{font:700 11.5px var(--wf-mono);paint-order:stroke;stroke:var(--wf-card);stroke-width:5px;stroke-linejoin:round}
+svg .el.ok{fill:var(--ok)}svg .el.no{fill:var(--no)}svg .el.lp{fill:var(--lp)}svg .el.n{fill:var(--wf-muted)}
+svg .info{fill:var(--wf-card);stroke:var(--c-ai);stroke-width:2}
+svg .tipbtn text{fill:var(--c-ai)}
+.wf-tip{position:fixed;z-index:50;max-width:300px;background:var(--wf-card);color:var(--wf-ink);border:1px solid var(--wf-rule);border-top:4px solid var(--c-ai);border-radius:12px;padding:11px 13px;font:13.5px/1.5 var(--wf-sans);box-shadow:0 10px 32px rgba(0,0,0,.2)}
+.wf-tip[hidden]{display:none}
+.wf-tip ul{margin:4px 0;padding-left:16px}
+.wf-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.wf-card{display:block;border:1px solid var(--wf-rule);border-radius:16px;padding:15px 17px;background:var(--wf-card);color:var(--wf-ink);text-decoration:none;font:14.5px/1.5 var(--wf-sans);box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s,border-color .15s}
+.wf-card b{display:block;font:600 18px/1.3 var(--wf-serif);margin-bottom:4px}
+.wf-card span{color:var(--wf-muted);font-size:13.5px}
+a.wf-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 50%,var(--wf-rule))}
+.wf-card .wf-dots{display:flex;gap:4px;margin:10px 0 0;flex-wrap:wrap}
+.wf-card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.wf-quote{position:relative;border:1px solid var(--wf-rule);border-radius:18px;padding:20px 22px 18px 58px;background:var(--wf-card);margin:4px 0 16px;box-shadow:var(--shadow)}
+.wf-quote::before{content:"\201C";position:absolute;left:18px;top:4px;font:700 64px/1 var(--wf-serif);color:var(--accent)}
+.wf-quote q{display:block;font-family:var(--wf-serif);font-size:23px;line-height:1.35;quotes:none}
+.wf-quote p{margin:10px 0 0;font:13px var(--wf-sans);color:var(--wf-muted)}
+.wf-stuck{font:700 16px var(--wf-sans);padding:14px 22px;border-radius:14px;border:0;background:linear-gradient(135deg,var(--accent),#c2185b);color:#fff !important;text-decoration:none;display:inline-flex;align-items:center;gap:10px;margin:0 0 6px;box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 35%,transparent);transition:transform .15s}
+.wf-stuck:hover{transform:translateY(-2px)}
+.wf-sec{font:15px/1.55 var(--wf-sans)}
+.wf-sec .wf-card{margin-bottom:10px}
+.wf-ev{font:600 11px var(--wf-mono);padding:2px 8px;border-radius:999px;border:1px solid;margin-left:6px;vertical-align:middle}
+.wf-ev.hi{color:var(--ok)}.wf-ev.op{color:var(--wf-muted);border-style:dashed}.wf-ev.lo{color:var(--no)}
+.wf-foot{margin:26px 0 8px;padding:12px 14px;border:1px solid var(--wf-rule);border-radius:14px;background:var(--wf-card);font:13px var(--wf-sans);color:var(--wf-muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+body.wf .tablewrap{overflow-x:auto;border:1px solid var(--wf-rule);border-radius:14px;background:var(--wf-card)}
+body.wf table{border-collapse:collapse;width:100%;font-size:14px}
+body.wf th,body.wf td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--wf-rule);vertical-align:top}
+body.wf th{font:700 11.5px var(--wf-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--wf-muted)}
+body.wf .sources{margin-top:18px;font-size:13px;color:var(--wf-muted)}
+body.wf .src{font:600 11px var(--wf-mono);padding:1px 7px;border-radius:999px;border:1px solid var(--wf-rule);text-decoration:none}
+
+svg .eg{cursor:pointer;outline:none}
+svg .eg .hit{fill:none;stroke:transparent;stroke-width:16}
+svg .eg .cd{fill:var(--wf-card);stroke:var(--edge);stroke-width:2;transition:r .12s}
+svg .eg.ok .cd{stroke:var(--ok)}svg .eg.no .cd{stroke:var(--no)}svg .eg.lp .cd{stroke:var(--lp)}
+svg .eg:hover .e,svg .eg:focus-visible .e,svg .eg.adj .e{stroke-width:3.2}
+svg .eg:hover .cd,svg .eg:focus-visible .cd{r:8;stroke-width:3}
+svg .eg.sel .e{stroke-width:4.2}
+svg .eg.sel .cd{r:9;fill:var(--accent);stroke:var(--wf-card);stroke-width:3}
+svg .eg.adj .cd{stroke-width:3}
+.wf-num{display:block;font:700 11.5px var(--wf-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--wf-muted);margin-bottom:2px}
+.wf-small{font-size:13px;color:var(--wf-muted)}
+.wf-why{font-size:15.5px;line-height:1.6}
+.wf-tag.conn{color:var(--wf-ink)}.wf-tag.conn.ok{border-color:var(--ok)}.wf-tag.conn.no{border-color:var(--no);border-style:dashed}.wf-tag.conn.lp{border-color:var(--lp);border-style:dotted}
+.wf-panel.edge{border-top-color:var(--accent)}
+.wf-hop{display:flex;flex-direction:column;align-items:stretch;margin:12px 0 4px}
+.wf-hopn{all:unset;cursor:pointer;display:block;border-radius:12px}
+.wf-hopn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wf-hopl{display:flex;align-items:center;gap:8px;padding:4px 0 4px 18px;font:700 12px var(--wf-mono);color:var(--edge)}
+.wf-hopl span{font-size:18px}.wf-hopl.ok{color:var(--ok)}.wf-hopl.no{color:var(--no)}.wf-hopl.lp{color:var(--lp)}
+.wf-ref{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1.5px solid var(--c);border-radius:12px;background:color-mix(in srgb,var(--c) 10%,var(--wf-card));font:600 14.5px/1.3 var(--wf-sans)}
+.wf-ref i{font:700 11.5px var(--wf-mono);font-style:normal;color:var(--wf-card);background:var(--c);border-radius:6px;padding:2px 6px}
+.wf-next,.wf-conn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;text-align:left;border-left:4px solid var(--c,var(--wf-rule))}
+.wf-next span,.wf-conn span{font-weight:650}
+.wf-next small,.wf-conn small{font:13px/1.45 var(--wf-sans);color:var(--wf-muted);font-weight:400}
+.wf-conn{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}
+.wf-in{flex-direction:column;align-items:flex-start}
+.wf-conn.ok,.wf-in.ok{border-left-color:var(--ok)}.wf-conn.no,.wf-in.no{border-left-color:var(--no)}.wf-conn.lp,.wf-in.lp{border-left-color:var(--lp)}.wf-conn.n,.wf-in.n{border-left-color:var(--edge)}
+.wf-conn b{font:700 11.5px var(--wf-mono);text-transform:uppercase;padding:2px 7px;border-radius:6px;background:var(--wf-soft)}
+.wf-grid,.wf-story,.wf-panel{scroll-margin-top:64px}
+.wf-story{margin-top:22px;padding:4px 0 0}
+.wf-story h2{margin-top:6px}
+.wf-storylist{list-style:none;margin:12px 0 0;padding:0;position:relative}
+.wf-storylist>li{position:relative;padding:0 0 14px 22px;border-left:3px solid color-mix(in srgb,var(--c) 55%,var(--wf-rule));margin-left:14px}
+.wf-storylist>li:last-child{border-left-color:transparent}
+.wf-sstep{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;margin-left:-38px;padding:2px 0 6px;font:600 17px/1.3 var(--wf-serif)}
+.wf-sstep i{font:700 12px var(--wf-mono);font-style:normal;min-width:22px;text-align:center;background:var(--wf-bg);color:var(--wf-muted);padding:2px 0}
+.wf-sstep svg{width:30px;height:30px;flex:none;border-radius:50%;background:var(--c);padding:6px;box-sizing:border-box;fill:none;stroke:var(--wf-card);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wf-sstep:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wf-sstep:hover span{text-decoration:underline;text-underline-offset:3px}
+.wf-storylist>li.on .wf-sstep span{color:var(--accent)}
+.wf-slink{all:unset;cursor:pointer;display:block;box-sizing:border-box;width:100%;max-width:820px;margin:4px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--wf-rule);border-left:4px solid var(--edge);background:var(--wf-card)}
+.wf-slink.ok{border-left-color:var(--ok)}.wf-slink.no{border-left-color:var(--no);border-left-style:dashed}.wf-slink.lp{border-left-color:var(--lp);border-left-style:dotted}
+.wf-slink:hover,.wf-slink:focus-visible{border-color:var(--wf-muted)}
+.wf-slink.on{box-shadow:0 0 0 2px var(--accent)}
+.wf-slink .to{display:block;font:600 13.5px var(--wf-sans)}
+.wf-slink .to b{font:700 11px var(--wf-mono);text-transform:uppercase;padding:1px 6px;border-radius:5px;background:var(--wf-soft)}
+.wf-slink.ok .to b{color:var(--ok)}.wf-slink.no .to b{color:var(--no)}.wf-slink.lp .to b{color:var(--lp)}
+.wf-slink .tx{display:block;font:14px/1.5 var(--wf-sans);color:var(--wf-muted);margin-top:2px}
+.wf-slink .rv,.wf-srev{display:block;font:13.5px/1.5 var(--wf-sans);color:var(--wf-ink,inherit);margin-top:5px;padding-left:10px;border-left:2px solid color-mix(in srgb,var(--accent) 45%,var(--wf-rule))}
+.wf-srev{max-width:820px;margin:2px 0 6px}
+.wf-rev{margin:10px 0 4px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--accent) 7%,var(--wf-card));border:1px solid color-mix(in srgb,var(--accent) 22%,var(--wf-rule))}
+.wf-rev h4{margin-top:0}
+.wf-rev ul{margin:4px 0 0;padding-left:18px}
+.wf-rev li{margin:3px 0;font-size:14.5px;line-height:1.5}
+@media (max-width:980px){.wf-grid{grid-template-columns:minmax(0,1fr)}.wf-panel{position:static;max-height:none}.wf-map{max-height:72vh}}
+@media (max-width:600px){.wf-zoom{position:static;width:max-content;margin:0 0 8px auto}body.wf .lede{font-size:16px}.wf-head{padding:18px 16px 14px;border-radius:16px}.wf-quote{padding:16px 16px 14px 46px}.wf-quote::before{left:12px;font-size:52px}.wf-quote q{font-size:19px}.wf-map{border-radius:14px}.wf-legend .ln{display:none}.wf-head .wf-dots{display:none}body.wf h1{font-size:27px}.wf-legend .sep{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+</head>
+<body class="wf"><div class="wrap wf-wide">
+<header class="wf-head">
+<h1>How I work: learning and problem-solving flows</h1>
+<p class="kicker">Personal workflows, v1 to grow with you</p>
+<p class="updated">Saved Nov 28, 2026, 9:40am</p>
+<p class="lede">When you're stuck, open the matching flow: every failure has a next step, and nothing here is a dead end.</p>
+<div class="wf-dots" id="headcats"></div>
+</header>
+
+<nav class="wf-nav" aria-label="Sections">
+<a href="#home" data-v="home">Home</a><a href="#flow/stuck" data-v="flow">Flows</a><a href="#resources" data-v="resources">Resources</a><a href="#grow" data-v="grow">Grow</a>
+<button class="wf-chip" id="chip" hidden aria-live="polite"></button>
+</nav>
+
+<section class="wf-view" id="v-home">
+<div class="wf-quote" id="quote" aria-live="polite"><q>Loading today's quote…</q><p></p></div>
+<a class="wf-stuck" href="#flow/stuck">I'm stuck <span aria-hidden="true">→</span> find my next step</a>
+<h2>Flows</h2>
+<div class="wf-cards" id="flowcards"></div>
+<h2>Still to discuss with you</h2>
+<ul class="wf-sec">
+<li>Flows marked <b>draft</b> are my suggestions. Tell me what you do now and I'll change them to fit your way, not replace it.</li>
+<li>Every timer is a suggested default. Change it in the step's panel; your changes stay saved in this browser.</li>
+</ul>
+</section>
+
+<section class="wf-view" id="v-flow" hidden>
+<div class="wf-flowtabs" id="flowtabs" role="tablist"></div>
+<div class="wf-banner" id="banner"></div>
+<div class="wf-legend" id="legend" aria-label="Legend"></div>
+<div class="wf-grid">
+<div class="wf-mapbox"><div class="wf-zoom" role="group" aria-label="Diagram zoom"><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zr" aria-label="Reset zoom">Reset</button><button type="button" id="zi" aria-label="Zoom in">+</button></div><div class="wf-map" id="map"></div></div>
+<aside class="wf-panel" id="panel" aria-live="polite"></aside>
+</div>
+<section class="wf-story" id="story" aria-label="The flow as one story"></section>
+</section>
+
+<section class="wf-view wf-sec" id="v-resources" hidden></section>
+<section class="wf-view wf-sec" id="v-grow" hidden></section>
+
+<div class="wf-tip" id="tip" role="tooltip" hidden></div>
+
+<div class="wf-foot">Your edits (timers, notes, resource lists) are saved in this browser only.
+<button class="wf-btn" id="exp">Export edits</button><label class="wf-btn">Import edits<input type="file" id="imp" accept="application/json" hidden></label><button class="wf-btn" id="rst">Reset all edits</button></div>
+
+<div class="sources"><b>Sources and where to verify</b><ul>
+<li><a href="https://doi.org/10.1177/1529100612453266">Dunlosky et al. 2013, Improving Students' Learning With Effective Learning Techniques</a>, Psychological Science in the Public Interest</li>
+<li><a href="https://doi.org/10.1016/S0065-2601(06)38002-1">Gollwitzer and Sheeran 2006, implementation intentions meta-analysis</a></li>
+<li><a href="https://jamesclear.com/atomic-habits">James Clear, Atomic Habits</a>; <a href="https://calnewport.com/deep-work-rules-for-focused-success-in-a-distracted-world/">Cal Newport, Deep Work</a></li>
+<li><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">OSTEP</a>, <a href="https://man7.org/linux/man-pages/">Linux man pages</a>, <a href="https://pdos.csail.mit.edu/6.1810/">MIT 6.1810 and xv6</a>, <a href="https://dafny.org/latest/DafnyRef/DafnyRef">Dafny reference</a></li>
+<li>Documentation discovery: <a href="https://devdocs.io/">DevDocs</a> and <a href="https://www.pygame.org/docs/">Pygame API reference</a>.</li>
+<li>Git lessons: <a href="https://git-scm.com/docs/git-fetch">git fetch</a>, <a href="https://git-scm.com/docs/git-merge">git merge</a>, and <a href="https://www.conventionalcommits.org/en/v1.0.0/">Conventional Commits</a>. The extra types test and refactor are team conventions, not mandatory types in that specification.</li>
+<li>Daily quote: <a href="https://api.quotable.kurokeita.dev/api/quotes/random">Quotable API (community mirror)</a></li>
+</ul></div>
+</div>
+
+<script>
+/* ============ EDIT HERE: resource guidelines and tool examples ============
+   Tools are listed alphabetically, never ranked: their capabilities change.
+   You can also edit these in the Resources tab (saved in your browser). */
+const RES_DEFAULT = {
+  course:{t:"Course material",when:"First, always, for coursework: slides, lecture, course exercises.",use:"It defines what the exam expects. Other sources must agree with it.",links:[]},
+  docs:{t:"Official docs and discovery",when:"Remembered session advice: DevDocs.io, focused API lookups and site-specific searches.",use:"Name the operation, input and output. Try DevDocs for indexed documentation or the official reference; use site:pygame.org/docs plus the operation when search is unhelpful. Check the relevant version, arguments and return value, then test one hypothesis.",links:[{name:"DevDocs — documentation browser",url:"https://devdocs.io/"},{name:"Pygame docs",url:"https://www.pygame.org/docs/"},{name:"Dafny reference",url:"https://dafny.org/latest/DafnyRef/DafnyRef"}]},
+  shallow:{t:"Article, shallow",when:"Rushed, orienting, or a second explanation of one idea.",use:"Short intro or tutorial: one mental model, then back to your own example.",links:[]},
+  deep:{t:"Article, deep dive",when:"Basics already work and you want internals or trade-offs.",use:"Long-form posts, design write-ups, engineering blogs.",links:[]},
+  video:{t:"Video",when:"The idea is a process you need to see move: scheduling timelines, tree rotations.",use:"One video at a time. Pause and predict the next step before it is shown.",links:[]},
+  book:{t:"Book (deep dive only)",when:"After the fundamentals, when you have time. Your preference: not your route to fundamentals under deadline pressure.",use:"Read the one chapter that matches the topic, not cover to cover.",links:[{name:"OSTEP (free, by chapter)",url:"https://pages.cs.wisc.edu/~remzi/OSTEP/"}]},
+  paper:{t:"Scientific paper",when:"Research topics, the original idea behind a technique, or checking a claim.",use:"Abstract, figures, conclusion first; full read only if it still matters.",links:[{name:"arXiv",url:"https://arxiv.org"},{name:"Google Scholar",url:"https://scholar.google.com"}]},
+  code:{t:"Real code",when:"Docs lack examples, or you want to see how others really use it.",use:"The library's own examples and tests, then real repos. Read to learn, don't paste.",links:[]},
+  human:{t:"People",when:"Course questions, or after your own attempt and one AI round.",use:"Teacher, classmates (like Simon), your teammate. Bring your written attempt.",links:[]},
+  ai:{t:"AI assistant",when:"After your own attempt, never before it.",use:"Explain a concept from your slides, quiz you, review your reasoning, give ONE hint, decode an error, push your own idea further.",limits:"No full solution before you try. Check claims against course material. Stop after about 10 minutes per question and go back to your own work. Never keep code you can't explain.",tools:[{name:"ChatGPT",url:"https://chatgpt.com",note:"general chat, explanations, review"},{name:"Claude",url:"https://claude.ai",note:"general chat, explanations, review"},{name:"Gemini",url:"https://gemini.google.com",note:"general chat, explanations, review"},{name:"NotebookLM",url:"https://notebooklm.google.com",note:"answers from documents you upload, like your slides"}]},
+  explain:{t:"Solution or explanation",when:"Your own examples, redraws and rereading didn't unlock it. That exploration counts as a real attempt.",use:"Progressive reveal: take the first key idea, close the source, try to derive the rest.",tools:[{name:"Written solution or editorial",note:"read one paragraph, then close it"},{name:"Video walkthrough",note:"pause after the key insight"},{name:"Code example",note:"read to understand, don't copy"},{name:"AI, targeted",note:"ask about one step you don't get"}]},
+  os:{t:"Operating Systems map",rows:[["Exam scope, definitions","Course slides and lecture","Always first"],["Second explanation of one idea","Shallow article or one lecture video","When the slides don't click"],["How a call really behaves","man pages, e.g. fork(2), plus a tiny C test","https://man7.org/linux/man-pages/man2/fork.2.html"],["Deep dive on a topic","OSTEP chapter","https://pages.cs.wisc.edu/~remzi/OSTEP/"],["Kernel internals","MIT 6.1810 and xv6","https://pdos.csail.mit.edu/6.1810/"],["Original design ideas","Classic papers on the topic","https://scholar.google.com"],["Quiz yourself on slides","AI with your slides as source","After your own attempt"]]}
+};
+
+/* ============ Flows ============
+ k: start step decide res ai book src end link | own: your confirmed step | sug: suggestion
+ m: suggested minutes | edges: [from,to,kind(ok|no|lp|n),label] */
+const FLOWS = [
+{id:"leet",name:"LeetCode problem",status:"confirmed",blurb:"Your sequence: read, hypothesize, examples, pattern or simulate, push your own idea.",
+nodes:[
+{id:"l0",c:1,r:0,k:"start",t:"New LeetCode problem",own:1,why:"Your confirmed flow. It is continuous: you can do it all in one day or spread it out. Pausing is a scheduling choice, see Grow."},
+{id:"l1",c:1,r:1,k:"step",t:"Description → Examples → Constraints",own:1,why:"In this order. Don't skip the constraints: input size tells you how efficient the final solution must be, not whether you may code a slower first version.",rev:["If a given example surprises you, your reading of the statement and the problem differ somewhere. Note where: it's the first place to recheck if something fails later.","The constraints give a target for the final solution. They say nothing yet about whether your idea is right."],s:["Read the description","Walk through the given examples","Read the constraints"]},
+{id:"l2",c:1,r:2,k:"step",t:"Write first hypotheses",own:1,why:"Get your first thoughts on paper before anything else shapes them.",rev:["Your first hypotheses show what you think the problem is about before anything shapes it. Comparing them with your final solution later shows which instincts held up."]},
+{id:"l3",c:1,r:3,k:"step",t:"Make my own examples",own:1,why:"One or more personal examples until you're confident in your reasoning.",s:["Small, normal case","Edge cases: empty, one element, all equal"],rev:["An example whose answer you can't predict points to the part you don't understand yet.","An example that breaks a hypothesis tells you which hypothesis to drop or change, and why."]},
+{id:"l4",c:1,r:4,k:"decide",t:"Confident in my reasoning?",own:1,why:"If not, make another example.",rev:["Yes can mean you can explain why each answer is what it is, not just reproduce it.","Not yet means there's a specific gap. Try to name it in one sentence before the next example, so that example targets it."]},
+{id:"l5",c:1,r:5,k:"decide",t:"Pattern, simulate, or nothing?",own:1,why:"Three possibilities: you recognize a known pattern, you can simulate your own idea, or you have no intuition yet.",rev:["Pattern can mean you've met this structure before, or that this problem's structure was straightforward to you. You may not know which, and either is fine.","Simulate means you have a concrete procedure, even if it isn't efficient yet.","Nothing means your examples haven't exposed the structure yet. That's information about the examples, not about you."]},
+{id:"l6a",c:0,r:6,k:"step",t:"Build on the pattern",own:1,why:"A familiar pattern is a head start: adapt it to this problem.",rev:["Recognizing it may mean you saw a similar structure before, or that this problem was simply clear to you.","Check that the pattern's assumptions really hold here (sorted input, no negatives, unique values...). A near match can hide a difference that only a test will show."]},
+{id:"l6b",c:1,r:6,k:"step",t:"Simulate my own idea",own:1,why:"Run your idea by hand on your examples. It may already be efficient, or it may be brute force.",rev:["If your hand run gives the right answers, you have a working procedure worth coding.","If the hand run gets long on bigger examples, the part you keep repeating is where an optimization would come from later."]},
+{id:"l6c",c:2,r:6,k:"step",t:"More or larger examples",own:1,why:"No pattern and no way to simulate yet. New or bigger examples can reveal a pattern or make simulation possible.",s:["Then go back to the three-way check","If examples stop adding anything, move on instead of looping"],rev:["An example that changes your view shows which feature of the input matters.","If new examples add nothing, the difficulty is probably how the input is represented or understood, not the amount of data."]},
+{id:"l6r",c:2,r:7,k:"step",t:"Redraw the same example",own:1,why:"Your examples may be enough but badly represented. Different from adding examples: same example, better picture.",s:["Use an established model: recursion tree, table, pointer diagram, timeline","The test: does it give you intuition you can simulate? A prettier drawing isn't the goal"],ex:"A recursion tree drawn level by level often shows repeated subproblems you couldn't see in a list of calls.",rev:["If the new picture gives you something to simulate, the obstacle was likely the representation.","If it doesn't, the gap may be in what the statement asks, or a missing idea."]},
+{id:"l6d",c:2,r:8,k:"step",t:"Re-read and clarify the description",own:1,why:"Maybe the statement itself is the problem. Re-read it and reassess.",rev:["Finding a misread detail can explain why earlier steps didn't click: you may have been solving a slightly different problem.","Finding nothing new suggests the gap is a missing idea, which makes a source a fair next step."]},
+{id:"l6e",c:2,r:9,k:"src",tip:"explain",t:"Solution or explanation",own:1,why:"Your fallback. The examples, redraws and rereading before this count as a real attempt. Use the source to find a spark, then go back and solve it yourself.",s:["Suggested: progressive reveal. Take the first key idea, close it, try the rest","Watch how the source handles examples and update your own thinking","Unlocked when it gives you intuition to spot the pattern or simulate"],rev:["The idea that unlocks it shows the exact piece that was missing: a technique, a property of the input, or a way of looking at it. Name it in your archive."]},
+{id:"l6x",c:2,r:10,k:"decide",t:"No clear model: why?",own:1,why:"Rereading the same lines without it clicking is a signal to diagnose. It doesn't prove the source is bad or that you can't do it.",rev:["If you can point to a term or step the source takes for granted, a prerequisite is likely missing.","If you understand every piece but not how they connect, the source's way of explaining may not suit you."]},
+{id:"l6p",c:2,r:11,k:"step",t:"Learn the missing prerequisite",own:1,why:"A connected detour: identify the prerequisite, learn it (Concept flow), then revisit the explanation.",go:"concept",rev:["The prerequisite you had to learn is now a gap you can name, and it may unlock other problems too."]},
+{id:"l6s",c:2,r:12,k:"ai",tip:"ai",t:"Another source or targeted AI",own:1,why:"The representation didn't suit you. Try another explanation, or ask AI about the exact step you don't get.",s:["Purposeful switch, not endless browsing"],rev:["If another explanation clicks, the first one's style didn't fit you. Note which style works, so you pick it first next time."]},
+{id:"l7",c:1,r:9,k:"decide",t:"Efficient enough?",own:1,why:"Your version is correct on your tests. Now compare its time and space costs with the constraints. Brute force is useful even when it needs optimization.",rev:["Yes: your first idea already fits the input sizes, so optimizing is optional.","No: you have a correct baseline, and the part that repeats work shows where an improvement has to come from."]},
+{id:"l8",c:0,r:7,k:"step",t:"Code and test a first working version",own:1,why:"Code your idea, including brute force. Establish correctness on your examples and edge cases before optimizing. A working brute-force version is a useful baseline, not trash.",s:["Run the code on your examples and edge cases","For each input, compare the output with the answer you worked out by hand from the statement","Estimate time and space; a time-limit result is performance feedback, not a wrong answer"],rev:["Passing your cases means your idea and your code agree on those inputs. That's evidence, not proof: inputs you didn't try can still fail."]},
+{id:"l8c",c:0,r:8,k:"decide",t:"Correct on my tests?",own:1,why:"Only correctness here: does every output match the expected answer? Speed is the next question.",rev:["Yes: on the inputs you tried, your idea works as you coded it.","No: a wrong output is a counterexample. It's the most precise information you can get, because it points at one input where something breaks."]},
+{id:"l8w",c:0,r:9,k:"step",t:"Trace a failing case",own:1,why:"Don't change code at random. Take the failing input and find where the program and your reasoning part ways.",s:["Shrink it to the smallest input that still fails","Write the expected answer by hand from the statement, then check it against the official examples","Run your idea by hand on it, then print the code's state step by step","Find the first step where the code and your hand trace differ"],rev:["The first point where the code's state differs from your hand trace is where your understanding and the program split.","If your hand trace is already wrong, the issue is in the idea or the reading, not the code."]},
+{id:"l8d",c:0,r:10,k:"decide",t:"Where does it go wrong?",own:1,why:"Use the trace to tell three kinds of failure apart. Each points back to a different step. If you can't tell yet, shrink the case further.",s:["Misread problem: your expected answer disagrees with the statement or the official examples","Idea or assumption fails: your hand run of the idea gives the wrong answer too","Implementation bug: your hand run is right, but the code differs at a specific line"],ex:"Two Sum with nums = [3, 3], target 6. If your hand run finds no pair because it skips repeated values, your idea assumes distinct values: an idea problem. If your hand run gives indices 0 and 1 but the code returns [0, 0], the code stores each number before looking for its complement, so it pairs the first 3 with itself: a bug. If you expected the values [3, 3] instead of their indices, the statement was misread.",rev:["The kind of failure tells you which step to revisit, not how good you are: the reading, the idea, or the code.","Each counterexample you trace is worth a line in your archive: it's exactly the case your first reasoning missed."]},
+{id:"l8o",c:0,r:14,k:"step",t:"Code and test the optimized version",own:1,why:"Implement the improvement, then compare its results with your working baseline on small cases. Re-check edge cases and complexity; keep the first version and its reasoning.",rev:["If the optimized version and the baseline agree on many inputs, the optimization likely kept the meaning.","An input where they differ is a counterexample: trace it like any other failure."]},
+{id:"l8s",c:0,r:15,k:"step",sug:1,t:"Check edges and complexity",why:"Suggested support, not part of your confirmed sequence. Passing your examples doesn't prove it's correct.",s:["Run your edge-case examples","Check time and space against the constraints"],rev:["Edge cases that pass confirm the boundaries you thought about.","One that fails is a specific gap: trace it before you archive."]},
+{id:"l9",c:1,r:10,k:"step",t:"Optimize on my own first",own:1,why:"Your first version works on the tested cases. Use its bottlenecks to guide improvements before asking anyone. Brute force is a foundation you can compare against, not discarded work.",rev:["The bottleneck you find shows what your idea recomputes or rescans, which is the thing to remember or avoid."]},
+{id:"l10",c:1,r:11,k:"decide",t:"Optimized it?",own:1,rev:["Yes: you pushed your own idea past its bottleneck.","No: you now know exactly where you got stuck, which turns a vague request for help into one precise question."]},
+{id:"l12",c:1,r:12,k:"ai",tip:"ai",t:"AI pushes MY idea further",own:1,why:"Discuss optimization with AI while keeping your original idea and pushing it to its limits, not replacing it.",ex:"Ask: what's the bottleneck in my approach, and can my idea avoid it?",rev:["If the push works, the missing piece was usually a technique or data structure you can now name."]},
+{id:"l13",c:1,r:13,k:"decide",t:"Efficient enough now?",own:1,why:"If yes, keep your idea. Looking at other answers is optional.",rev:["Still too slow can mean the missing piece is a different approach rather than a tweak. Other solutions can show which."]},
+{id:"l15",c:1,r:14,k:"step",t:"Optional: other solutions",own:1,why:"Optional, not a required next step. Your own reasoning stays archived either way.",rev:["Comparing shows which technique another solution uses that yours didn't. That's something to learn, not proof your reasoning was wrong."]},
+{id:"l14",c:1,r:16,k:"step",t:"Archive my solution and reasoning",own:1,why:"Keep it even if other solutions exist: it helps later.",ex:"Trapping Rain Water: prefix maxima and suffix maxima. Water at i = min(leftMax[i], rightMax[i]) - height[i]. For [0,1,0,2,1,0,1,3,2,1,2,1] this gives 6 (checked by running it). Note: maxima, not sums.",rev:["Writing down where you got stuck and what unlocked it shows which steps you'd repeat and which you'd skip next time."]},
+{id:"l16",c:1,r:17,k:"end",t:"Done: idea kept",own:1}
+],
+edges:[["l0","l1","n"],["l1","l2","n"],["l2","l3","n"],["l3","l4","n"],["l4","l3","lp","not yet"],["l4","l5","ok","yes"],["l5","l6a","ok","pattern"],["l5","l6b","ok","simulate"],["l5","l6c","no","nothing"],["l6c","l5","lp","re-check"],["l6c","l6r","no","no help"],["l6r","l5","lp","re-check"],["l6r","l6d","no","still stuck"],["l6d","l5","lp","re-check"],["l6d","l6e","no","still nothing"],["l6e","l5","lp","unlocked"],["l6e","l6x","no","no model"],["l6x","l6p","no","prerequisite"],["l6x","l6s","no","unclear source"],["l6p","l6e","lp","revisit"],["l6s","l6e","lp","retry"],["l6a","l8","n"],["l6b","l8","n"],["l8","l8c","n"],["l8c","l7","ok","correct"],["l8c","l8w","no","wrong output"],["l8w","l8d","n"],["l8d","l8","lp","bug"],["l8d","l5","lp","idea fails"],["l8d","l6d","lp","misread"],["l7","l8s","ok","efficient"],["l7","l9","no","brute"],["l9","l10","n"],["l10","l8o","lp","yes"],["l10","l12","no","no"],["l12","l13","n"],["l13","l8o","lp","yes"],["l13","l15","no","no"],["l8o","l8s","n"],["l8o","l8w","no","differs from baseline"],["l8s","l14","ok","pass"],["l8s","l8w","no","edge fails"],["l15","l14","n"],["l14","l16","n"]]},
+
+{id:"prog",name:"Programming protocol",status:"confirmed",blurb:"Your way: discuss how it fits together, plan in plain language, then code with AI.",
+nodes:[
+{id:"g0",c:1,r:0,k:"start",t:"New project or feature",own:1,why:"Your confirmed protocol for projects, especially big AI-assisted ones. LeetCode has its own flow.",go:"leet"},
+{id:"g1",c:1,r:1,k:"step",t:"Discuss how it works together",own:1,why:"Before any code: talk through how the parts connect, like with a human collaborator."},
+{id:"g2",c:1,r:2,k:"decide",t:"Flow or text?",own:1},
+{id:"g3a",c:0,r:3,k:"step",t:"Draw the flow",own:1},
+{id:"g3b",c:1,r:3,k:"step",t:"Pseudocode in plain language",own:1,why:"Usually your choice: natural-language instructions that the code will follow."},
+{id:"g4",c:1,r:4,k:"step",t:"List every case and edge case",own:1,why:"Be exhaustive: each possibility the plan must handle.",s:["Suggestion: turn each case into a test or a done criterion"]},
+{id:"g5",c:1,r:5,k:"res",t:"Look for better techniques",own:1,why:"Stay open to better approaches found online. For API lookups, use the documentation sequence in New technology: input and output, official reference, focused checks, then a tiny test. Return here with what you verified.",go:"tech",res:["docs","code","deep","paper"]},
+{id:"g6",c:1,r:6,k:"decide",t:"Better approach found?",own:1},
+{id:"g7",c:1,r:7,k:"ai",tip:"ai",t:"Write the code with AI",own:1,why:"The plan and the case list are the instructions.",watch:"Don't rewrite the same logic twice. When you've already worked something out, refer back to it and reuse it instead of rebuilding it from scratch.",ex:"The graphic engine needs box sizes and wall offsets: take them from the blue-maze prototype you already wrote, don't derive them again."},
+{id:"g8",c:1,r:8,k:"step",sug:1,t:"Review code against the plan",why:"Suggestion: run each case from your list, then review the code, deeper where the risk is higher.",s:["Check the design, the interfaces and the critical logic against your plan","Prove behaviour with your cases and tests, not by rereading"],warn:"You don't have to write every line yourself or read every single line to own the code. Owning it means you understand the design, the interfaces and the critical logic, and you check the behaviour with tests and targeted review. Reusing code that fits is legitimate. Match the depth of review to the risk: look closest at security and sign-in, data handling, and critical logic you don't know well. When you reuse code, check its licence, where it comes from, and what it depends on."},
+{id:"g9",c:1,r:9,k:"decide",sug:1,t:"Matches plan, cases pass?"},
+{id:"g10",c:1,r:10,k:"step",sug:1,t:"Commit one coherent change",why:"Session lessons, corrected: name a commit for what changed, not for the activity that led to it. The one-coherent-change step remains a suggested workflow, not a rule you explicitly adopted.",s:["Renaming internal variables without changing behaviour is refactoring. Adding or changing tests is test work; merely running tests is not","Use one conventional type. For a combined change: refactor(mlx): unify variable names and add tests. Pick the main purpose; mention the rest in the description","A test's required image belongs alongside that test. Do not separate it just because it is binary. For an asset-only change: test(mlx): add image fixture","docs is for documentation changes, including documentation images; an image used by a test is a test fixture, not documentation","Suggested option: split changes with git add -p when they form independent, runnable commits. No need to force a split for tightly coupled changes","Session workflow: on your wrapper branch, run git fetch origin, then git merge origin/mlx-string-put. Merge may require conflict resolution; test the combined result before pushing"],ex:"git fetch origin\ngit merge origin/mlx-string-put",rev:["Fetch downloads commits and file contents into Git's database and updates remote-tracking references; it does not alter your working files","origin/mlx-string-put is a local remote-tracking reference. Merging it uses the downloaded commits; origin/ does not trigger another download","No local branch named mlx-string-put is needed to merge that reference into your current branch","Correction to the earlier advice: refactor does not mean tests passed, and required test images do not need separate commits. Renaming public functions or parameters can change an interface; check callers before calling it behaviour-preserving"]},
+{id:"g11",c:1,r:11,k:"end",t:"Feature done"},
+{id:"g12",c:2,r:10,k:"decide",sug:1,t:"Where is the mismatch?"},
+{id:"g13",c:2,r:11,k:"step",sug:1,t:"Fix code to follow the plan"}
+],
+edges:[["g0","g1","n"],["g1","g2","n"],["g2","g3a","n","flow"],["g2","g3b","n","text"],["g3a","g4","n"],["g3b","g4","n"],["g4","g5","n"],["g5","g6","n"],["g6","g1","lp","yes: rediscuss"],["g6","g7","ok","no"],["g7","g8","n"],["g8","g9","n"],["g9","g10","ok","yes"],["g10","g11","n"],["g9","g12","no","no"],["g12","g3b","lp","plan wrong"],["g12","g13","no","code wrong"],["g13","g8","lp","recheck"]]},
+
+{id:"stuck",name:"I'm stuck",status:"draft",blurb:"Find out what kind of stuck it is and route to the right flow.",
+nodes:[
+{id:"s0",c:1,r:0,k:"start",t:"I'm stuck",why:"Name the kind of stuck. Each kind has its own next step."},
+{id:"s1",c:1,r:1,k:"decide",t:"Tired or foggy?"},
+{id:"e1",c:0,r:2,k:"step",m:5,t:"Energy check",why:"Water, food, a short walk away from the screen."},
+{id:"e2",c:0,r:3,k:"decide",t:"Better after the break?"},
+{id:"e3",c:0,r:4,k:"end",t:"Light task or stop for now",why:"A planned choice, not a failure: switch to something light, or end the session."},
+{id:"s2",c:1,r:2,k:"decide",t:"Do I understand the task?"},
+{id:"u1",c:1,r:3,k:"step",m:5,t:"Write the exact gap",why:"The sentence or symbol where understanding breaks."},
+{id:"u2",c:1,r:4,k:"link",t:"Open the Concept flow",go:"concept"},
+{id:"s3",c:2,r:3,k:"decide",t:"Do I have an idea?"},
+{id:"b1",c:2,r:4,k:"link",t:"Make examples (LeetCode flow)",go:"leet",why:"No idea yet: your examples step is the way in."},
+{id:"k1",c:2,r:5,k:"step",m:15,t:"Shrink the failing case",why:"Smallest input that fails. Predict, run, compare."},
+{id:"k2",c:2,r:6,k:"ai",tip:"ai",m:10,t:"Ask one targeted question",why:"Show your attempt and ask about one step."}
+],
+edges:[["s0","s1","n"],["s1","e1","n","yes"],["s1","s2","ok","no"],["e1","e2","n"],["e2","s1","lp","yes"],["e2","e3","no","no"],["s2","u1","no","no"],["u1","u2","n"],["s2","s3","ok","yes"],["s3","b1","no","no"],["s3","k1","no","it fails"],["k1","k2","no","still fails"],["k2","k1","lp","retry"]]},
+
+{id:"tech",name:"New technology",status:"draft",blurb:"Pick the right depth, then learn by a small experiment.",
+nodes:[
+{id:"t0",c:1,r:0,k:"start",t:"New technology",ex:"Example: Pygame for the maze wrapper."},
+{id:"t1",c:1,r:1,k:"step",m:10,t:"Define the job",why:"One sentence on what you need it for, plus the 3 to 5 capabilities you need. This bounds the research.",ex:"Pygame: open a window, draw pixels or images, handle keys, run a loop with an FPS clock."},
+{id:"t2",c:1,r:2,k:"decide",t:"How deep do I need it?"},
+{id:"t3a",c:0,r:3,k:"res",m:30,t:"Shallow: quickstart",res:["docs","shallow"],why:"Deadline, or you just need it to work."},
+{id:"t3b",c:1,r:3,k:"res",m:45,t:"Mental model: docs + video",res:["docs","video"],why:"You'll use it a lot and need to know how it thinks."},
+{id:"t3c",c:2,r:3,k:"book",m:90,t:"Deep dive (not when rushed)",res:["book","deep","paper"],why:"Only after the fundamentals work. Per your preference, books aren't the route under deadline."},
+{id:"td1",c:1,r:4,k:"step",own:1,t:"Name the input and output",why:"Start with the operation you need, not the whole manual. This gives the lookup a concrete target.",ex:"Load an image: file path → Pygame Surface.",s:["Write the input, expected output and behaviour that matters","Look up one operation at a time"]},
+{id:"td2",c:1,r:5,k:"res",own:1,t:"Find the API: DevDocs or focused search",res:["docs"],why:"Remembered advice from our wrapper sessions: use DevDocs.io for documentation discovery, targeted API lookups and site-specific searches. Search one operation, not the entire manual. These are recalled tips, not a new mandatory sequence.",ex:"Need to load an image? Search the library and operation. For a focused web search: site:pygame.org/docs image load. For pixel conversion: site:pygame.org/docs Surface convert RGB pixel format.",s:["DevDocs.io: look for the library's indexed reference; if it isn't available, use the official documentation directly","Name the object and operation, with the input and expected output; you don't need to know the method name","If internal search is unhelpful, use site: immediately followed by the official domain or path, then your search terms","Check the candidate's arguments, return value and caveats, then run a tiny test","New suggestion: check that the documentation version matches the library version installed in your project"]},
+{id:"td3",c:1,r:6,k:"step",own:1,t:"Check the candidate's contract",why:"Check its arguments, return type and the behaviour your feature needs. A familiar name is a candidate, not proof.",ex:"Does image.load accept a path and return a Surface? Does it preserve the transparency I need?",s:["Read relevant caveats and requirements","If it doesn't fit, search another candidate instead of forcing it"]},
+{id:"t4",c:1,r:7,k:"step",m:30,t:"Run a tiny targeted test",own:1,why:"Test the specific hypothesis before integrating. Predict the result, run the smallest useful example and compare it with your requirements.",ex:"Load a tiny PNG; check dimensions, a known pixel colour and transparency.",s:["A passing small test supports these checks, not every possible behaviour","Prior API familiarity can make finding a candidate faster; verification still matters"]},
+{id:"t5",c:1,r:8,k:"decide",t:"Matched my prediction?"},
+{id:"t6",c:1,r:9,k:"step",t:"Integrate + short note",why:"Move it into the project. Write 5 lines: what it does, the gotcha."},
+{id:"t9",c:1,r:10,k:"end",t:"It does the job"},
+{id:"t7",c:2,r:9,k:"res",m:20,t:"Debug ladder",res:["docs","code"],s:["Read the exact error","Check the reference page for that call","Docs lack examples? The library's own examples, tests, real repos","Shrink to the smallest failing case"]},
+{id:"t8",c:2,r:10,k:"decide",t:"Fixed?"},
+{id:"t8b",c:2,r:11,k:"ai",tip:"ai",m:10,t:"Targeted AI question",why:"Ask about the concept or error, not for the code."}
+],
+edges:[["t0","t1","n"],["t1","t2","n"],["t2","t3a","n","use it now"],["t2","t3b","n","model"],["t2","t3c","n","internals"],["t3a","td1","n"],["t3b","td1","n"],["t3c","td1","n"],["td1","td2","n","target defined"],["td2","td3","n","candidate found"],["td3","td2","lp","doesn't fit"],["td3","t4","ok","looks suitable"],["t4","t5","n"],["t5","t6","ok","yes"],["t6","t9","n"],["t5","t7","no","no"],["t7","t8","n"],["t8","t4","lp","yes"],["t8","t8b","no","no"],["t8b","t4","lp","retry"]]},
+
+{id:"read",name:"Technical reading",status:"confirmed",blurb:"Your way: quick scan, build the gaps in the wild phase, then read the book section by section for depth.",
+nodes:[
+{id:"b0",c:1,r:0,k:"start",t:"Technical book or topic",own:1,why:"Your flow for learning from a technical book. The book is where you go for depth, after you've built what it assumes. It works for programming and for topics without code, like networking.",ex:"Example: a networking or operating-systems book."},
+{id:"b1",c:1,r:1,k:"step",t:"Quick scan of the book",own:1,why:"Skim the contents, the sections you need and the concepts they rely on. Keep it short: you want a map, not a first read.",s:["Contents and chapter intros for the sections you need","Note the terms and ideas the book assumes you already know","Suggestion: set a short time limit before you start, so the scan doesn't turn into reading"],rev:["Terms the book uses without explaining them are the prerequisites it assumes."]},
+{id:"b2",c:1,r:2,k:"decide",t:"Ready for my sections?",own:1,why:"Judge against the sections you actually need, not the whole book or the whole field.",rev:["Ready means the concepts these sections assume are ones you can already use.","Gaps means you can point to specific concepts the sections assume. That's a list to work on, not a sign the book is beyond you."]},
+{id:"b3",c:1,r:3,k:"step",t:"Name the specific gaps",own:1,why:"Write down the exact fundamentals these sections need and you don't have yet. Only what this book needs, not everything related to it.",s:["One line per gap: the term or idea, and where the book needs it","Suggestion: if the list gets long, start with what the first section needs"],rev:["A gap you can name in one line is one you can look up. If you can only say 'I don't get it', the scan needs one more look."]},
+{id:"b4",c:1,r:4,k:"decide",t:"Wild phase: which way in?",own:1,why:"The wild phase: you build the fundamentals yourself, outside the book. There are two paths and you can combine them. You usually start with courses, because they know how to approach the topic.",s:["Course or university materials: your usual first choice","Deep dive with AI: the most complete for you, because you can stop at whatever you don't know","Both: when a course misses a piece, discuss that piece with AI"]},
+{id:"b5a",c:0,r:5,k:"res",t:"Course or university materials",own:1,res:["course","video"],why:"Look for an online class or a university's course pages: notes, slides and exercises. Any university that covers it well is fine, not only the famous ones.",s:["Course notes, slides and exercise sheets","Video or visual explanations when they help","Online platforms made for practising this concept"]},
+{id:"b5b",c:2,r:5,k:"ai",tip:"ai",t:"Deep dive with AI",own:1,why:"Discuss the topic with AI and solve exercises as you go. A video keeps going whatever you know; with AI you can stop and say: I don't know that, let's discuss it first.",s:["Start from your gap list, and from course material if you found some","Ask for an explanation at your level, then an exercise","Suggestion: check key claims against a course or the book"]},
+{id:"b6",c:1,r:6,k:"step",t:"Experiment and solve exercises",own:1,why:"Practise the concept in an environment that fits the topic. A code sandbox is only for programming topics.",s:["Programming: a sandbox or a small throwaway program","Networking and other topics without code: draw the flows and diagrams on paper","Online platforms and exercises made for the concept"]},
+{id:"b7",c:1,r:7,k:"decide",t:"Comfortable enough for my sections?",own:1,why:"Enough means you can follow the sections you picked, not that you've mastered every prerequisite. This keeps preparation from becoming endless.",s:["Suggestion: reread the first page of the section. If you don't stop at every term, go"],rev:["Yes: the wild phase gave you what these sections assume.","Not yet: one specific point still doesn't click. That's what pause and pivot is for."]},
+{id:"b7x",c:0,r:8,k:"ai",tip:"ai",t:"Pause and pivot",own:1,why:"Stop at the exact term or step that doesn't click, discuss it at your level, then go back to the material and the exercises.",s:["Name the one thing that doesn't click","Discuss only that, then return","Suggestion: if the same point keeps coming back, try another explanation, like a course page or a video"]},
+{id:"b8",c:1,r:8,k:"book",t:"Read my sections, at my pace",own:1,res:["book"],why:"Back to the book for depth. Read the sections you need at your own rhythm. The goal is to get what you need from each section, not to finish the book.",rev:["A section that reads without constant stops means the wild phase covered what it assumes."]},
+{id:"b9",c:1,r:9,k:"step",t:"Take what matters from it",own:1,why:"Pull out what you came for. Keep notes on new or interesting ideas, as you already do.",s:["Suggestion: check you got it by explaining the section's main idea in your own words, or using it on an example"]},
+{id:"b10",c:1,r:10,k:"decide",t:"Section done: what next?",own:1,why:"Work section by section. Trying to complete the whole book is the trap you described.",rev:["Another section: you know which part of the book you need next.","Done: you got what you came for, even if the book has more."]},
+{id:"b11",c:0,r:11,k:"step",t:"Optional: recognised certificate",own:1,why:"Only if the concept matters for a real goal, like a promotion at work. It's never a condition for being done."},
+{id:"b12",c:1,r:12,k:"end",t:"Got what I came for",own:1}
+],
+edges:[["b0","b1","n"],["b1","b2","n"],["b2","b8","ok","ready"],["b2","b3","no","gaps"],["b3","b4","n"],["b4","b5a","n","course first"],["b4","b5b","n","AI dive"],["b5a","b5b","n","combine"],["b5a","b6","n"],["b5b","b6","n"],["b6","b7","n"],["b7","b8","ok","comfortable"],["b7","b7x","no","doesn't click"],["b7x","b6","lp","back to it"],["b8","b9","n"],["b8","b3","lp","missing piece"],["b9","b10","n"],["b10","b8","lp","next section"],["b10","b12","ok","done"],["b10","b11","n","optional"],["b11","b12","n"]]},
+
+{id:"concept",name:"New concept",status:"draft",blurb:"Course material first, own words, own example, explain it aloud.",
+nodes:[
+{id:"c0",c:1,r:0,k:"start",t:"New concept or topic"},
+{id:"c1",c:1,r:1,k:"res",m:20,t:"Course material first",res:["course"],why:"Skim headings, definitions, theorems. What question does this concept answer?"},
+{id:"c2",c:1,r:2,k:"step",m:20,t:"Definitions in my words",why:"Define every symbol. Ask why each condition is there."},
+{id:"c3",c:1,r:3,k:"step",m:20,t:"Tiny example by hand",why:"Draw it. A small diagram beats rereading."},
+{id:"c4",c:1,r:4,k:"step",m:10,t:"Explain it aloud, no notes",why:"Self-explanation. Doubles as interview practice."},
+{id:"c5",c:1,r:5,k:"decide",t:"Explain + solve a basic one?"},
+{id:"c6",c:1,r:6,k:"step",t:"Self-test later, spaced",why:"Recall from memory on a later day, not rereading."},
+{id:"c7",c:1,r:7,k:"link",t:"Go to exercises",go:"leet"},
+{id:"g1x",c:2,r:6,k:"step",m:5,t:"Locate the gap",why:"Write the exact sentence where it breaks."},
+{id:"g2x",c:2,r:7,k:"decide",t:"What's missing?"},
+{id:"g3x",c:1,r:8,k:"step",t:"Learn the prerequisite",why:"Go back one level, then return."},
+{id:"g4x",c:2,r:8,k:"res",m:20,t:"Second explanation",res:["shallow","video","paper"],why:"A shallow article or one video. For research topics, a review paper's introduction."},
+{id:"g5x",c:2,r:9,k:"ai",tip:"ai",m:10,t:"AI explains from my slides",why:"Give your slides as the source and your own explanation to check."}
+],
+edges:[["c0","c1","n"],["c1","c2","n"],["c2","c3","n"],["c3","c4","n"],["c4","c5","n"],["c5","c6","ok","yes"],["c6","c7","n"],["c5","g1x","no","no"],["g1x","g2x","n"],["g2x","g3x","no","prerequisite"],["g2x","g4x","no","intuition"],["g3x","c2","lp","return"],["g4x","c4","lp","retry"],["g4x","g5x","no","still stuck"],["g5x","c4","lp","retry"]]},
+
+{id:"proof",name:"Program proof",status:"draft",blurb:"Spec, structure, invariant or induction, check every obligation.",
+nodes:[
+{id:"p0",c:1,r:0,k:"start",t:"Proof exercise"},
+{id:"p1",c:1,r:1,k:"step",m:10,t:"Spec in my words",why:"Pre and postcondition, tested on 2 concrete inputs.",res:["course"]},
+{id:"p2",c:1,r:2,k:"decide",t:"Shape of the code?"},
+{id:"p3",c:0,r:3,k:"step",m:20,t:"Find the loop invariant",why:"Generalize the postcondition (replace n by i). Trace a table of values."},
+{id:"p4",c:1,r:3,k:"step",m:20,t:"Induction: base, IH, step"},
+{id:"p5",c:2,r:3,k:"step",m:15,t:"Work backwards (wp)"},
+{id:"p6",c:1,r:4,k:"step",t:"Check every obligation",s:["Holds initially","Maintained by the body","Exit + invariant ⇒ post","A variant for termination"]},
+{id:"p7",c:1,r:5,k:"decide",t:"Holds? Dafny verifies?"},
+{id:"p8",c:1,r:6,k:"step",t:"Write it clean",why:"Plus one line on why it works."},
+{id:"p9",c:1,r:7,k:"end",t:"Proved"},
+{id:"f1",c:2,r:6,k:"res",t:"Which obligation fails?",res:["docs"],why:"Read the Dafny error. Add asserts to locate it."},
+{id:"f2",c:2,r:7,k:"decide",t:"Invariant false or weak?"},
+{id:"f4",c:1,r:8,k:"step",t:"Strengthen it",why:"Add the missing fact, often bounds."},
+{id:"f3",c:2,r:8,k:"step",t:"Trace a run, fix it"},
+{id:"f5",c:2,r:9,k:"ai",tip:"ai",m:10,t:"Ask: is my invariant right?",why:"A check of your invariant, not a full proof."}
+],
+edges:[["p0","p1","n"],["p1","p2","n"],["p2","p3","n","loop"],["p2","p4","n","recursion"],["p2","p5","n","straight"],["p3","p6","n"],["p4","p6","n"],["p5","p6","n"],["p6","p7","n"],["p7","p8","ok","yes"],["p8","p9","n"],["p7","f1","no","no"],["f1","f2","n"],["f2","f4","no","weak"],["f2","f3","no","false"],["f4","p6","lp","recheck"],["f3","p6","lp","recheck"],["f3","f5","no","still fails"],["f5","p6","lp","recheck"]]},
+
+{id:"manga",name:"Manga panel",status:"confirmed",blurb:"Your process: sketch, check the feeling, polish details, map shadows in pencil, then ink.",
+nodes:[
+{id:"m0",c:1,r:0,k:"start",own:1,t:"Draw a rough sketch",why:"Sketch how you see the panel first. This rough graph captures the whole picture before you judge it. Start with your own attempt, not with references."},
+{id:"m1",c:1,r:1,k:"decide",own:1,t:"Does it convey my emotion?",why:"Does the whole picture express what you want to feel? This check comes before polishing hands, clothes or other small parts."},
+{id:"m2",c:2,r:2,k:"res",own:1,t:"References, videos or self-pose",why:"If the rough sketch does not satisfy you, seek support for what is missing, then sketch again.",s:["Look for a suitable visual reference online","Use a video or tutorial if the technique is unclear","If no reference fits the specific pose, pose yourself and make your own reference"]},
+{id:"m3",c:1,r:3,k:"decide",own:1,t:"Do any details need polish?",why:"The emotion already works: keep the overall shape and composition. Judge only whether a specific part needs improvement. Polishing is not mandatory."},
+{id:"m4",c:2,r:4,k:"step",own:1,t:"Try myself or look around",why:"Try improving the chosen detail directly, or observe something around the room. Keep the overall picture and emotion that already work.",s:["This can be clothes, hands, furniture or a prop","For example: a computer, cup, headphones, book or camera"]},
+{id:"m4a",c:2,r:5,k:"decide",own:1,t:"Enough to draw it better?",why:"Can your own attempt or a nearby object show you how to improve this specific detail? If not, find an online reference."},
+{id:"m4b",c:1,r:6,k:"res",own:1,t:"Find online references",why:"Look for a reference for the particular object or detail you cannot improve yet, especially when it is not available around you."},
+{id:"m4c",c:2,r:7,k:"step",own:1,t:"Draw the improved detail",why:"Use your own understanding, your surroundings or the online reference to redraw the detail in the sketch. Preserve its place in the successful whole picture."},
+{id:"m4d",c:2,r:8,k:"decide",own:1,t:"Satisfied with the details?",why:"If something is still not good enough, repeat the polishing loop for that detail or another one. When satisfied, the pencil sketch is ready for mapping shadow areas before inking."},
+{id:"mshadow",c:1,r:9,k:"step",own:1,t:"Map shadow areas",why:"Still using pencil, mark the areas you will render in ink. Plan solid-black shadows and areas of lighter, hatched shading to give the drawing volume and 3D depth.",s:["Mark the shadow areas to fill with solid black ink","Mark partial-shadow areas with lines as guides for hatching","This is pencil planning: the inking comes next"]},
+{id:"m5",c:1,r:10,k:"end",own:1,t:"Inking",why:"Ink the completed pencil drawing using your shadow map: fill the planned solid-black areas and render the lighter shaded areas with hatching. Preserve the feeling and details established in the sketch."}
+],
+edges:[["m0","m1","n"],["m1","m2","no","not yet"],["m2","m0","lp","sketch again"],["m1","m3","ok","yes: keep shape"],["m3","m4","ok","yes"],["m3","mshadow","n","no polish needed"],["m4","m4a","n"],["m4a","m4c","ok","yes"],["m4a","m4b","no","need reference"],["m4b","m4c","n"],["m4c","m4d","n"],["m4d","m4","lp","not yet"],["m4d","mshadow","ok","yes"],["mshadow","m5","n"]]},
+
+{id:"os",name:"Operating Systems",status:"draft",blurb:"Slides, then hands-on with man pages, deep dives only with time.",
+nodes:[
+{id:"o0",c:1,r:0,k:"start",t:"OS topic, e.g. fork"},
+{id:"o1",c:1,r:1,k:"res",m:45,t:"Course slides + lecture",res:["course"]},
+{id:"o2",c:1,r:2,k:"decide",t:"Slides clear enough?"},
+{id:"o3",c:2,r:3,k:"res",m:30,t:"Second explanation",res:["shallow","video"]},
+{id:"o4",c:1,r:4,k:"step",m:30,t:"man page + tiny C test",why:"Predict the output first.",ex:"fork(2) and wait(2): how many lines does the program print, in what order?",res:["code"]},
+{id:"o5",c:1,r:5,k:"step",m:45,t:"Course exercises",res:["course"]},
+{id:"o6",c:1,r:6,k:"decide",t:"Can I solve them?"},
+{id:"o7",c:2,r:7,k:"ai",tip:"ai",m:15,t:"AI quizzes me on slides"},
+{id:"o8",c:1,r:7,k:"decide",t:"Time and curiosity left?"},
+{id:"o10",c:0,r:8,k:"book",m:60,t:"Deep dive: OSTEP, xv6",res:["book","paper"],why:"After the fundamentals, not under deadline."},
+{id:"o9",c:1,r:8,k:"end",t:"Topic done"}
+],
+edges:[["o0","o1","n"],["o1","o2","n"],["o2","o4","ok","yes"],["o2","o3","no","no"],["o3","o4","n"],["o4","o5","n"],["o5","o6","n"],["o6","o8","ok","yes"],["o6","o7","no","no"],["o7","o5","lp","retry"],["o8","o9","n","no"],["o8","o10","ok","yes"],["o10","o9","n"]]}
+];
+
+/* ============ State ============ */
+const LS="wf-edits-v1";
+let ED={min:{},notes:{},res:null,grow:""};
+try{Object.assign(ED,JSON.parse(localStorage.getItem(LS))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(ED))}catch(e){}};
+const RES=()=>ED.res||RES_DEFAULT;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=s=>document.querySelector(s);
+let cur={flow:"stuck",node:null,edge:null},trail=[];
+
+/* ============ Layout ============ */
+const W=250,H=84,CX=c=>100+c*520,RY=r=>60+r*250,LANES={L:40,G01:485,G12:1005,R:1450};
+/* Step categories: one colour and one symbol per kind of step, the same in every flow */
+const CATS={
+start:{n:"Start / finish",i:'<path d="M8 5l11 7-11 7z"/>'},
+understand:{n:"Understand",i:'<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>'},
+think:{n:"Think it through",i:'<path d="M11 5.5a3 3 0 0 0-5.6 1.2A3 3 0 0 0 3.8 12a3 3 0 0 0 1.8 5 3 3 0 0 0 5.4 1.2z"/><path d="M13 5.5a3 3 0 0 1 5.6 1.2 3 3 0 0 1 1.6 5.3 3 3 0 0 1-1.8 5 3 3 0 0 1-5.4 1.2z"/><path d="M11 5.5v13M13 5.5v13M6.5 10.5h2M15.5 13.5h2"/>'},
+decide:{n:"Decide",i:'<path d="M9.2 9a2.9 2.9 0 1 1 4 2.7c-.8.4-1.2 1-1.2 1.9v.6"/><path d="M12 17.6v.2"/>'},
+plan:{n:"Plan & record",i:'<rect x="5.5" y="4.5" width="13" height="16" rx="2"/><path d="M9.5 4.5V3h5v1.5M9 10h6M9 13.5h6M9 17h3.5"/>'},
+code:{n:"Implement",i:'<rect x="4" y="5" width="16" height="11" rx="1.6"/><path d="M2.5 19.5h19M10.3 8.6 8 10.6l2.3 2M13.7 8.6l2.3 2-2.3 2"/>'},
+check:{n:"Test & edge cases",i:'<path d="M12 3.2l7.5 3v5.6c0 4.6-3.2 7.8-7.5 9-4.3-1.2-7.5-4.4-7.5-9V6.2z"/><path d="M8.6 12.2l2.4 2.4 4.4-4.6"/>'},
+lookup:{n:"Look it up",i:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/>'},
+ai:{n:"Ask AI",i:'<path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1L4 10.5l5.1-1.9z"/><path d="M18 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/>'},
+link:{n:"Go to another flow",i:'<path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/>'}};
+const CAT_ORDER=["start","understand","think","decide","plan","code","check","lookup","ai","link"];
+const CAT_SET={
+ understand:"read:b1 read:b3 leet:l1 leet:l6d leet:l6p stuck:u1 concept:c2 concept:g1x concept:g3x proof:p1",
+ think:"leet:l2 leet:l3 leet:l6a leet:l6b leet:l6c leet:l6r leet:l9 prog:g1 stuck:e1 concept:c3 concept:c4 proof:p3 proof:p4 proof:p5 proof:f4",
+ plan:"read:b9 leet:l14 prog:g3a prog:g3b prog:g10 tech:t1",
+ code:"leet:l8 leet:l8o prog:g7 prog:g13 tech:t4 tech:t6 proof:p8 os:o4",
+ check:"read:b11 leet:l8s leet:l8w prog:g4 prog:g8 stuck:k1 tech:t7 concept:c6 proof:p6 proof:f1 proof:f3 os:o5",
+ lookup:"leet:l15"};
+const CAT_MAP={};for(const k in CAT_SET)CAT_SET[k].split(" ").forEach(x=>CAT_MAP[x]=k);
+function catOf(fid,n){return CAT_MAP[fid+":"+n.id]||({start:"start",end:"start",decide:"decide",res:"lookup",book:"lookup",src:"lookup",ai:"ai",link:"link"}[n.k])||"think"}
+const catIcon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${CATS[k].i}</svg>`;
+const catChip=(k,mini)=>`<span class="wf-cat cat-${k}${mini?" mini":""}"${mini?` title="${CATS[k].n}"`:""}>${catIcon(k)}${mini?"":CATS[k].n}</span>`;
+function lines(t){const w=t.split(" "),out=[""];for(const x of w){const l=out[out.length-1];if((l+" "+x).trim().length>20&&l){out.push(x)}else out[out.length-1]=(l+" "+x).trim()}if(out.length>3){out.length=3;out[2]=out[2].slice(0,18)+"…"}return out}
+function mins(n){return ED.min[cur.flow+":"+n.id]??n.m}
+let zoom=null;try{zoom=JSON.parse(localStorage.getItem("wf-zoom"))}catch(e){}
+function applyZoom(VW){const M=$("#map"),s=M.querySelector("svg");if(!s)return;if(zoom){M.classList.add("zoomed");s.style.width=Math.round(VW*zoom)+"px"}else{M.classList.remove("zoomed");s.style.width=""}}
+
+function drawFlow(){
+ const F=FLOWS.find(f=>f.id===cur.flow),N={};F.nodes.forEach(n=>N[n.id]=n);
+ const maxR=Math.max(...F.nodes.map(n=>n.r)),VW=1500,VH=RY(maxR)+H+70;
+ const laneUse={},inUse={};let out="";const NUM=stepNums(F);
+ const defs=`<defs>${["ok","no","lp","n"].map(k=>`<marker id="m-${k}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:${k==='n'?'var(--edge)':'var(--'+k+')'}"/></marker>`).join("")}</defs>`;
+ F.edges.forEach(([f,t,k,l],i)=>{
+  var loop=0,anc="middle";const a=N[f],b=N[t];const ax=CX(a.c)+W/2,ay=RY(a.r)+H,bx=CX(b.c)+W/2,by=RY(b.r);let d,lx,ly;
+  const blocked=F.nodes.some(n=>n.c===b.c&&n.r>a.r&&n.r<b.r);
+  if(a.r===b.r){const y=RY(a.r)+H/2,x1=a.c<b.c?CX(a.c)+W:CX(a.c),x2=a.c<b.c?CX(b.c):CX(b.c)+W;d=`M${x1},${y}H${x2}`;lx=(x1+x2)/2;ly=y-8}
+  else if(b.r>a.r&&!blocked&&a.c===b.c){d=`M${ax},${ay}V${by}`;lx=ax+8;ly=ay+44;anc="start"}
+  else if(b.r>a.r&&!blocked){const gy=ay+21;d=`M${ax},${ay}V${gy}H${bx}V${by}`;lx=(ax+bx)/2;ly=gy-6}
+  else{
+   const lo=Math.min(a.c,b.c),hi=Math.max(a.c,b.c);let lane;
+   if(hi===0)lane="L";else if(lo===2)lane="R";else if(lo===0&&hi<=1)lane="G01";else if(lo===1&&hi===1)lane="G12";else if(lo===1)lane="G12";else lane="G01";
+   const u=laneUse[lane]=(laneUse[lane]||0)+1;const off=(u-1)*7;
+   const x=LANES[lane]+((lane==="R"||lane==="G12")?off:-off)*((lane==="G01"||lane==="G12")?0.7:1);
+   const right=x>CX(a.c)+W/2,rightB=x>CX(b.c)+W/2;
+   const sx=right?CX(a.c)+W:CX(a.c),sy=RY(a.r)+H/2+16;
+   const tk=b.id+(rightB?"r":"l");inUse[tk]=(inUse[tk]||0)+1;
+   const ex=rightB?CX(b.c)+W:CX(b.c),ey=RY(b.r)+H/2-18+(inUse[tk]-1)*9;
+   const rr=6,dy=ey<sy?-1:1,dxa=right?1:-1,dxb=x<ex?1:-1;
+   d=`M${sx},${sy}H${x-dxa*rr}Q${x},${sy} ${x},${sy+dy*rr}V${ey-dy*rr}Q${x},${ey} ${x+dxb*rr},${ey}H${ex}`;lx=sx+(right?4:-4);ly=sy-5;anc=right?"start":"end";loop=1;
+  }
+  const key=f+">"+t,on=cur.edge===key,adj=!cur.edge&&(f===cur.node||t===cur.node);
+  out+=`<g class="eg ${k}${on?" sel":""}${adj?" adj":""}" data-f="${f}" data-t="${t}" tabindex="0" role="button" aria-label="Connection from step ${NUM[f]} ${esc(a.t)} to step ${NUM[t]} ${esc(b.t)}${l?", "+esc(l):""}"><path class="hit" d="${d}"/><path class="e ${k}" d="${d}" marker-end="url(#m-${k})"/>${l&&(!loop||l.length<=4)?`<text class="el ${k}" x="${lx}" y="${ly}" text-anchor="${anc}">${esc(l)}</text>`:""}</g>`;
+ });
+ let nodes="";
+ F.nodes.forEach(n=>{
+  const cat=catOf(F.id,n),x=CX(n.c),y=RY(n.r),cls=["nd",n.k,"cat-"+cat,n.sug?"sug":"",cur.node===n.id?"sel":"",trail.includes(n.id)?"trail":""].join(" ");
+  const dec=n.k==="decide",pill=n.k==="start"||n.k==="end",ind=18;
+  const pts=(o)=>`${x+ind-o*.5},${y-o} ${x+W-ind+o*.5},${y-o} ${x+W+o},${y+H/2} ${x+W-ind+o*.5},${y+H+o} ${x+ind-o*.5},${y+H+o} ${x-o},${y+H/2}`;
+  const shape=dec?`<polygon class="ring" points="${pts(4)}"/><polygon class="box" points="${pts(0)}"/><polygon class="tint" points="${pts(0)}"/>`
+   :`<rect class="ring" x="${x-4}" y="${y-4}" width="${W+8}" height="${H+8}" rx="${pill?46:18}"/><rect class="box" x="${x}" y="${y}" width="${W}" height="${H}" rx="${pill?42:14}"/><rect class="tint" x="${x}" y="${y}" width="${W}" height="${H}" rx="${pill?42:14}"/>`;
+  const bx=x+(dec?40:30),byc=y+H/2,tx=x+(dec?66:56);
+  const L=lines(n.t),top=y+31,room=H-31-8,ty=top+(room-(L.length*17))/2+13;
+  const m=mins(n),kl0=n.k==="end"?"Finish":n.k==="start"?"Start":CATS[cat].n,kl=String(NUM[n.id]).padStart(2,"0")+" \u00b7 "+kl0;
+  const meta0=[n.sug?"suggestion":"",m?"⏱ "+m+"m":""].filter(Boolean).join(" · "),meta=kl.length+meta0.length>28?(m?"⏱ "+m+"m":""):meta0;
+  nodes+=`<g class="${cls}" data-id="${n.id}" tabindex="0" role="button" aria-label="Step ${NUM[n.id]}: ${esc(n.t)}, ${esc(kl0)}${dec?', decision':''}${n.sug?', suggestion':''}${m?', suggested '+m+' minutes':''}">${shape}<circle class="badge" cx="${bx}" cy="${byc}" r="17"/><g class="ic" transform="translate(${bx-10.8},${byc-10.8}) scale(.9)">${CATS[cat].i}</g><text class="k" x="${tx}" y="${y+22}">${esc(kl)}</text>${L.map((s,i)=>`<text class="t" x="${tx}" y="${ty+i*17}">${esc(s)}</text>`).join("")}${meta?`<text class="b" x="${x+W-(dec?24:(n.tip?20:12))}" y="${y+22}" text-anchor="end">${meta}</text>`:""}${n.tip?`<g class="tipbtn" data-tip="${n.tip}" data-id="${n.id}"><circle class="info" cx="${x+W-2}" cy="${y+2}" r="12"/><text x="${x+W-2}" y="${y+6.5}" text-anchor="middle" style="font-size:13px;font-weight:800">i</text></g>`:""}</g>`;
+ });
+ $("#map").innerHTML=`<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${esc(F.name)} flow diagram">${defs}${out}${nodes}</svg>`;
+ applyZoom(VW);
+ $("#map").querySelectorAll(".eg").forEach(g=>{const p=g.querySelector(".e"),L=p.getTotalLength(),pt=p.getPointAtLength(L*(L>300?0.5:0.55));
+  const c=document.createElementNS("http://www.w3.org/2000/svg","circle");c.setAttribute("class","cd");c.setAttribute("cx",pt.x);c.setAttribute("cy",pt.y);c.setAttribute("r",6);g.appendChild(c);
+  const sel=()=>selectEdge(g.dataset.f,g.dataset.t);g.addEventListener("click",sel);g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();sel()}})});
+ if(drawFlow.last!==F.id){drawFlow.last=F.id;requestAnimationFrame(()=>{const M=$("#map");M.scrollLeft=0;M.scrollTop=0;revealSel()})}
+ const used=CAT_ORDER.filter(k=>F.nodes.some(n=>catOf(F.id,n)===k));
+ $("#legend").innerHTML=used.map(k=>catChip(k)).join("")+`<span class="sep"></span><span class="ln"><i style="border-color:var(--ok)"></i>works / yes</span><span class="ln"><i style="border-color:var(--no);border-top-style:dashed"></i>fails / no</span><span class="ln"><i style="border-color:var(--lp);border-top-style:dotted"></i>loop back</span><span class="ln">● tap a line: why it leads on</span><span class="ln">⏱ timer · ⓘ examples</span>`;
+ $("#map").querySelectorAll(".nd").forEach(g=>{
+  g.addEventListener("click",ev=>{if(ev.target.closest(".tipbtn")){ev.stopPropagation();showTip(g,true);return}select(g.dataset.id,true)});
+  g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();select(g.dataset.id,true)}});
+  const n=N[g.dataset.id];
+  if(n.tip){g.addEventListener("mouseenter",()=>showTip(g));g.addEventListener("mouseleave",()=>{if(!tipPinned)hideTip()});g.addEventListener("focus",()=>showTip(g));g.addEventListener("blur",()=>{if(!tipPinned)hideTip()})}
+ });
+}
+function revealSel(){const M=$("#map"),g=M.querySelector(".eg.sel .cd")||M.querySelector(".nd.sel");if(!g)return;const r=g.getBoundingClientRect(),m=M.getBoundingClientRect();
+ if(r.left<m.left||r.right>m.right)M.scrollLeft+=r.left-m.left-(m.width-r.width)/2;
+ if(r.top<m.top||r.bottom>m.bottom)M.scrollTop+=r.top-m.top-(m.height-r.height)/2}
+function setZoom(z){const s=$("#map svg");if(!s)return;const VW=s.viewBox.baseVal.width;
+ if(z==="fit")zoom=null;else{const curW=s.getBoundingClientRect().width/VW;const fitW=Math.min(.38,($("#map").clientWidth-4)/VW);zoom=Math.max(fitW,Math.min(2,Math.round((curW*(z>0?1.35:1/1.35))*1000)/1000))}
+ try{localStorage.setItem("wf-zoom",JSON.stringify(zoom))}catch(e){}applyZoom(VW);revealSel()}
+
+/* ============ Tooltip (AI and source examples) ============ */
+let tipPinned=false;
+function showTip(g,pin){
+ const F=FLOWS.find(f=>f.id===cur.flow),n=F.nodes.find(x=>x.id===g.dataset.id),R=RES()[n.tip];if(!R)return;
+ const tip=$("#tip");
+ tip.innerHTML=`<b>${esc(R.t)}: examples</b><ul>${(R.tools||[]).map(t=>`<li>${t.url?`<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.name)}</a>`:esc(t.name)}${t.note?` <span style="color:var(--muted,#666)">${esc(t.note)}</span>`:""}</li>`).join("")}</ul><small>${n.tip==="ai"?"Alphabetical, not ranked: features change, check them yourself.":"Any of these can be the spark."}${pin?" Press Esc or tap elsewhere to close.":""}</small>`;
+ tip.hidden=false;const r=g.getBoundingClientRect();
+ let left=Math.min(window.innerWidth-300,Math.max(8,r.left+r.width/2-145)),top=r.bottom+8;if(top+180>window.innerHeight)top=Math.max(8,r.top-tip.offsetHeight-8);
+ tip.style.left=left+"px";tip.style.top=top+"px";tipPinned=!!pin;
+}
+function hideTip(){$("#tip").hidden=true;tipPinned=false}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")hideTip()});
+document.addEventListener("click",e=>{if(tipPinned&&!e.target.closest("#tip")&&!e.target.closest(".tipbtn"))hideTip()});
+$("#tip").addEventListener("mouseleave",()=>{if(!tipPinned)hideTip()});
+
+/* ============ Panel ============ */
+function select(id,push){
+ if(push&&cur.node&&cur.node!==id)trail.push(cur.node);
+ cur.node=id;cur.edge=null;history.replaceState(null,"",`#flow/${cur.flow}/${id}`);drawFlow();drawPanel();drawStory();if(push)revealSel();
+ if(window.innerWidth<=900&&push)$("#panel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function drawPanel(){
+ const F=FLOWS.find(f=>f.id===cur.flow),N={};F.nodes.forEach(n=>N[n.id]=n);
+ const n=N[cur.node]||F.nodes[0];cur.node=n.id;
+ if(cur.edge&&drawEdgePanel(F,N))return;
+ const NUM=stepNums(F);
+ const R=RES(),m=mins(n),key=cur.flow+":"+n.id;
+ const typeName={start:"Start",end:"End",step:"Step",decide:"Decision",res:"Resource",book:"Deep dive",ai:"AI",src:"Solution or explanation",link:"Go to flow"}[n.k];
+ const tag=n.own?'<span class="wf-tag own">your step</span>':(n.sug||F.status==="draft")?'<span class="wf-tag sug">suggestion</span>':"";
+ const cat=catOf(F.id,n);
+ let h=`<div class="tags">${catChip(cat)}<span class="wf-tag">${typeName}</span>${tag}</div><h3><span class="wf-num">Step ${NUM[n.id]}</span>${esc(n.t)}</h3>`;
+ const ins=F.edges.filter(e=>e[1]===n.id);
+ if(ins.length)h+=`<h4>How you get here</h4>${ins.map(e=>`<button class="wf-btn wf-conn wf-in ${e[2]}" data-f="${e[0]}" data-t="${e[1]}"><span>from ${String(NUM[e[0]]).padStart(2,"0")} ${esc(N[e[0]].t)}${e[3]?` <b>${esc(e[3])}</b>`:""}</span><small>${esc(connText(F.id,e[0],e[1]))}</small></button>`).join("")}`;
+ if(n.why)h+=`<p>${esc(n.why)}</p>`;
+ if(n.rev)h+=`<div class="wf-rev"><h4>What this can tell you about your reasoning</h4><ul>${n.rev.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
+ if(n.warn)h+=`<div class="wf-warn" role="note"><b>Ownership, not authorship</b>${esc(n.warn)}</div>`;
+ if(n.watch)h+=`<div class="wf-warn" role="note"><b>Watch out</b>${esc(n.watch)}</div>`;
+ if(n.s)h+=`<h4>How</h4><ul>${n.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+ if(n.ex)h+=`<h4>Example</h4><div class="wf-ex">${esc(n.ex)}</div>`;
+ if(n.res)h+=`<h4>Resources</h4>${n.res.map(k=>R[k]?`<div style="margin:4px 0"><b>${esc(R[k].t)}</b>: <span>${esc(R[k].when)}</span></div>`:"").join("")}<a href="#resources" style="font-size:13px">All resource guidelines</a>`;
+ if(n.tip&&R[n.tip])h+=`<h4>Examples</h4><p style="font-size:13px">Hover, focus or tap the ⓘ on the box to see examples.</p>`;
+ if(n.k==="ai"&&R.ai)h+=`<h4>Limits</h4><p style="font-size:13px">${esc(R.ai.limits)}</p>`;
+ if(m)h+=`<h4>Timer (suggested, edit it)</h4><div class="wf-timer"><input type="number" min="1" max="240" id="tmin" value="${m}" aria-label="Minutes"> min <button class="wf-btn pri" id="tgo">${T.node===key&&T.run?"Pause":"Start"}</button><button class="wf-btn" id="trs">Reset</button></div>`;
+ if(n.go){const G=FLOWS.find(f=>f.id===n.go);h+=`<p><a class="wf-btn" href="#flow/${G.id}">Open ${esc(G.name)} flow →</a></p>`}
+ const outs=F.edges.filter(e=>e[0]===n.id);
+ if(outs.length)h+=`<h4>Where it leads, and why</h4>${outs.map(e=>`<button class="wf-btn wf-next cat-${catOf(F.id,N[e[1]])}" data-to="${e[1]}">${e[3]?`<b class="${e[2]}">${esc(e[3])}</b>`:""}<span>→ ${String(NUM[e[1]]).padStart(2,"0")} ${esc(N[e[1]].t)}</span><small>${esc(connText(F.id,e[0],e[1]))}</small></button>`).join("")}`;
+ if(trail.length)h+=`<button class="wf-btn" id="back">← Back</button>`;
+ h+=`<h4>My notes</h4><textarea id="note" placeholder="What worked, what didn't, changes to this step">${esc(ED.notes[key]||"")}</textarea>`;
+ const P=$("#panel");P.className="wf-panel cat-"+cat;P.innerHTML=h;
+ P.querySelectorAll(".wf-next").forEach(b=>b.onclick=()=>select(b.dataset.to,true));
+ P.querySelectorAll(".wf-in").forEach(b=>b.onclick=()=>selectEdge(b.dataset.f,b.dataset.t));
+ if($("#back"))$("#back").onclick=()=>{const p=trail.pop();cur.node=p;select(p,false)};
+ $("#note").oninput=e=>{ED.notes[key]=e.target.value;save()};
+ if(m){$("#tmin").onchange=e=>{const v=Math.max(1,Math.min(240,+e.target.value||n.m));ED.min[key]=v;save();drawFlow()};
+  $("#tgo").onclick=()=>{if(T.node===key&&T.run){pauseT()}else startT(key,n,+$("#tmin").value)};$("#trs").onclick=()=>{if(T.node===key)stopT()}}
+}
+
+/* ============ Connections: what happens between two steps ============ */
+/* key "flow:from>to": what the step before hands over, and why the next one needs it */
+const CONN={
+"manga:m0>m1":"Your own rough sketch comes first. Now judge whether the whole picture conveys the emotion you intended, not whether every detail is polished.",
+"manga:m1>m2":"The feeling is not there yet. References, tutorials or your own pose can help you work out what the next sketch needs; more detail alone is not the goal.",
+"manga:m2>m0":"Use what the reference or technique revealed to redraw your rough sketch, then check its emotion again.",
+"manga:m1>m3":"The intended emotion comes through. Keep the overall shape and composition; only now consider whether individual details need attention.",
+"manga:m3>m4":"A particular part needs improvement. Work on that part, using a focused reference when needed, without replacing the successful whole picture.",
+"manga:m3>mshadow":"No detail needs polishing. Keep the successful pencil sketch and map its shadow areas; there is no compulsory detail-polishing pass.",
+"manga:m4>m4a":"First try the detail yourself or look at something in the room. Decide whether that gives you enough to draw it better.",
+"manga:m4a>m4c":"Your own attempt or observation is enough: draw the improved detail without an unnecessary online search.",
+"manga:m4a>m4b":"You still need help with the detail, or the object is not around you. Find a focused reference online.",
+"manga:m4b>m4c":"Bring the reference back into the drawing: use it to improve the particular detail in your sketch.",
+"manga:m4c>m4d":"After drawing the improved detail, judge whether the details now satisfy you while the whole picture still conveys the emotion.",
+"manga:m4d>m4":"Not satisfied yet: repeat the polishing loop for this detail or another one, starting with your own attempt or observation.",
+"manga:m4d>mshadow":"Satisfied: the pencil sketch has the feeling and details you want. Before inking, mark where solid black and lighter hatched shading will go.",
+"manga:mshadow>m5":"The pencil shadow map now distinguishes solid-black fills from lighter hatched areas. Use that plan during inking to give the drawing depth.",
+"leet:l0>l1":"Start with the problem as written, before any idea of your own forms. The statement is the only fixed ground you have.",
+"leet:l1>l2":"With the task, the examples and the input sizes in your head, write what you think straight away. The constraints help you anticipate performance needs; they do not forbid coding a brute-force baseline first.",
+"leet:l2>l3":"Hypotheses are only guesses until something tests them. Your own examples are that test: build inputs that would break or confirm what you just wrote.",
+"leet:l3>l4":"After each example, stop and ask honestly whether you now see why the answer is what it is. The examples exist to build that confidence, not to fill a quota.",
+"leet:l4>l3":"Not yet confident: the reasoning still has a gap, so make another example aimed at the part you can't explain. Each new example should target the doubt.",
+"leet:l4>l5":"Confident in the reasoning: now you know what the problem really asks, so you can judge which way in you have.",
+"leet:l5>l6a":"Your examples reminded you of a known pattern. That recognition is the input for the next step: you start from the pattern instead of from zero.",
+"leet:l5>l6b":"No known pattern, but you have an idea you can run by hand. Simulating it on the examples you just made shows whether it works and how much work it does.",
+"leet:l5>l6c":"No pattern and nothing to simulate: the examples you have aren't showing enough yet. More or larger ones are the cheapest way to get new information.",
+"leet:l6c>l5":"The new examples may have shown a pattern or made an idea runnable. Go back and ask the pattern-or-simulate question again with what you now see.",
+"leet:l6c>l6r":"More examples didn't help, so the number of examples isn't the problem. Try a better picture of the same one: a table, a graph, indices drawn above the array.",
+"leet:l6r>l5":"A better drawing can make a pattern visible that the old one hid. Re-check whether you now recognize one or can simulate.",
+"leet:l6r>l6d":"Even a better picture didn't help: maybe the gap is in what you think the problem asks. Go back to the statement itself.",
+"leet:l6d>l5":"A misread detail, once fixed, often unlocks the problem. Go back to the pattern-or-simulate question with the corrected understanding.",
+"leet:l6d>l6e":"You have made examples, redrawn them and reread the statement. That is a real attempt, so a solution or explanation is now a fair fallback, not giving up.",
+"leet:l6e>l5":"The source gave you the key idea. Return to your own path, pattern or simulate, so you rebuild the solution yourself instead of copying it.",
+"leet:l6e>l6x":"You read the explanation and still have no clear model. Before rereading again, find out why it doesn't land.",
+"leet:l6x>l6p":"It doesn't land because something it assumes is missing. Learning that one prerequisite is the shortest way to make the explanation readable.",
+"leet:l6x>l6s":"You know the prerequisites, but this source explains it in a way that doesn't suit you. A different source, or one targeted question, changes the explanation instead of you.",
+"leet:l6p>l6e":"With the prerequisite learned, the same explanation should now read differently. Go back to it.",
+"leet:l6s>l6e":"With a clearer explanation of the stuck step, go back to the solution and read it through again.",
+"leet:l6a>l8":"Adapt the pattern, then code and test a first working version. Recognizing a pattern does not replace checking your implementation.",
+"leet:l6b>l8":"Turn your simulation into runnable code, including brute force. Test that it produces the expected results before improving its performance.",
+"leet:l8>l8c":"You have outputs for your examples and edge cases. Check correctness first, on its own, before any question of speed.",
+"leet:l8c>l7":"Every output matches, so you have a working baseline. Now look at time and space against the constraints. You didn't need an efficient idea before you were allowed to code.",
+"leet:l8c>l8w":"A wrong output is a counterexample. Instead of editing code at random, trace it to find where the program and your reasoning split.",
+"leet:l8w>l8d":"With the first point of difference found, decide what kind of failure it is. That decides which step you go back to.",
+"leet:l8d>l8":"Your hand trace was right but the code wasn't: fix the specific line, then rerun all your tests, not just the failing one.",
+"leet:l8d>l5":"Your idea gives the wrong answer even by hand. Keep the counterexample and go back to the pattern-or-simulate question with it.",
+"leet:l8d>l6d":"Your expected answer disagreed with the statement, so the misunderstanding started in the reading. Re-read with the counterexample in hand.",
+"leet:l8o>l8w":"The optimized version gives a different answer from your baseline on some input. That input is a counterexample: trace it.",
+"leet:l8s>l8w":"An edge case fails. Trace it before archiving, the same way as any wrong output.",
+"leet:l7>l8s":"The working version already fits the constraints, so optimization is optional. Make the final checks before archiving.",
+"leet:l7>l9":"It works but it's brute force: correct, too slow for the input size. You keep it as the base and improve on it.",
+"leet:l9>l10":"After your own attempt at optimizing, check honestly whether it now fits the constraints.",
+"leet:l10>l8o":"You found an improvement yourself. Code it and test it against your first working version.",
+"leet:l10>l12":"Your own optimization ran out. Bring your idea to AI so it pushes that idea further, instead of handing you a different one.",
+"leet:l12>l13":"With AI's push, check the constraints again: is your idea efficient enough now?",
+"leet:l13>l8o":"Your improved idea now fits the constraints. Code and test the optimized version while keeping the baseline.",
+"leet:l13>l15":"Your idea still isn't efficient enough. Look at other solutions, while your own reasoning stays saved.",
+"leet:l8o>l8s":"The optimized code still needs final edge-case and complexity checks. Compare it with the baseline to catch regressions.",
+"leet:l8s>l14":"With the edge cases passing and complexity checked, the solution is finished. Save it together with the reasoning that led to it.",
+"leet:l15>l14":"Whatever you learned from the other solutions, archive your own reasoning beside it. Your path is what helps you next time.",
+"leet:l14>l16":"Archived: the problem is done and your idea is kept.",
+"prog:g0>g1":"A new project or feature starts with a conversation, not code. Nothing is decided yet, so this is the cheapest moment to get the structure right.",
+"prog:g1>g2":"The discussion gave you a shared picture of how the parts connect. Before it fades, it has to become something explicit, so choose its form.",
+"prog:g2>g3a":"The agreed structure is mostly about how parts connect and data moves, so drawing it captures it best.",
+"prog:g2>g3b":"The agreed logic is mostly about steps and order, so write it as plain-language pseudocode. This turns a conversation that is easy to misremember into a plan that you, a teammate or AI can follow and check line by line, before any code exists.",
+"prog:g3a>g4":"The drawing shows the normal path. Now list every case it must handle, including the unusual ones the drawing doesn't show.",
+"prog:g3b>g4":"The pseudocode describes the normal path. Listing every case and edge case shows where it is incomplete, and the list becomes the test you'll check the code against.",
+"prog:g4>g5":"Now you know exactly what the plan must handle, so you can judge whether a better technique exists for it.",
+"prog:g5>g6":"Decide whether what you found is really better for this plan and these cases.",
+"prog:g6>g1":"A better approach changes how the parts fit together, so the plan is out of date. Rediscuss the structure instead of patching the old plan.",
+"prog:g6>g7":"Nothing better found: the plan and the case list are final. They become the instructions for writing the code with AI.",
+"prog:g7>g8":"Code exists now, written to your plan. Check it against the plan and the case list you wrote before the code, not against what the code happens to do.",
+"prog:g8>g9":"After running the cases and reviewing the critical parts, decide: does the code follow the plan, and do the cases pass?",
+"prog:g9>g10":"Yes: the change is verified. Commit it as one coherent change so the history matches the plan.",
+"prog:g10>g11":"Committed and tracked: the feature is done.",
+"prog:g9>g12":"Something doesn't match. Before changing anything, find out whether the plan or the code is wrong.",
+"prog:g12>g3b":"The plan itself was wrong or incomplete. Fix the pseudocode first, so the plan stays the source of truth, then follow it down again.",
+"prog:g12>g13":"The plan is right and the code strayed from it. Fix the code to follow the plan.",
+"prog:g13>g8":"After the fix, review against the plan and run the cases again: a fix can break something else.",
+"stuck:s0>s1":"Being stuck has different causes. Rule out the simplest first: your energy.",
+"stuck:s1>e1":"You're tired or foggy, so more effort now gives little. Fix the body first.",
+"stuck:s1>s2":"Your energy is fine, so the problem is the work itself. Check whether you understand the task.",
+"stuck:e1>e2":"After water, food or a walk, check honestly whether your head is clearer.",
+"stuck:e2>s1":"Better after the break: start the diagnosis again with a fresh head.",
+"stuck:e2>e3":"Still foggy after a break: continuing would cost more than it gives. Switch to something light or stop, as a planned choice.",
+"stuck:s2>u1":"You don't understand the task yet. Pin down exactly where understanding breaks, so you know what to learn.",
+"stuck:u1>u2":"With the exact gap written down, the Concept flow has a precise target: you learn that one thing, not the whole topic again.",
+"stuck:s2>s3":"You understand the task. The question now is whether you have a way to solve it.",
+"stuck:s3>b1":"No idea yet: examples are how ideas appear. Go to the examples step of the LeetCode flow.",
+"stuck:s3>k1":"You have an idea but it fails. Make the failure small enough to see clearly.",
+"stuck:k1>k2":"Even the smallest failing case still fails and you can't see why. Now you have a precise question: show your attempt and ask about that one step.",
+"stuck:k2>k1":"With the answer to your question, shrink and test again to confirm the fix really works.",
+"tech:t0>t1":"A new technology can absorb any amount of time. Start by saying what you need it for.",
+"tech:t1>t2":"Knowing the job and the capabilities you need tells you how deep you have to go. Choose the depth.",
+"tech:t2>t3a":"You just need to use it now, so a quickstart is enough.",
+"tech:t2>t3b":"You'll use it a lot, so you need to know how it thinks: docs and a good video.",
+"tech:t2>t3c":"You need its internals, and there's no deadline: a deep dive.",
+"tech:t3a>t4":"The quickstart gave you the commands. A tiny experiment shows whether you can predict what they do.",
+"tech:t3b>t4":"You have a mental model now. Test it: predict an output, then run it.",
+"tech:t3c>t4":"The deep dive gave you theory. A tiny experiment checks it against reality.",
+"tech:t4>t5":"You wrote down a prediction before running it. Compare it with what actually happened.",
+"tech:t5>t6":"Prediction matched: your model is right enough to use. Move it into the project and write the short note.",
+"tech:t6>t9":"Integrated and noted: it does the job.",
+"tech:t5>t7":"Prediction failed: your model is wrong somewhere. Find where with the debug ladder.",
+"tech:t7>t8":"After climbing the ladder, check whether you found and fixed the cause.",
+"tech:t8>t4":"Fixed: run a new experiment to confirm your corrected model.",
+"tech:t8>t8b":"Not fixed: ask AI one targeted question about the concept or the error.",
+"tech:t8b>t4":"With the answer, run the experiment again and predict first.",
+"concept:c0>c1":"Start from the course material, because it defines the concept the way your exam will.",
+"concept:c1>c2":"You have the course's definitions. Rewrite them in your own words: that is where gaps show.",
+"concept:c2>c3":"Definitions in your words are still abstract. A tiny example by hand shows whether they work on something real.",
+"concept:c3>c4":"With definitions and an example, try to explain it aloud with no notes. That shows whether you understand it or only recognize it.",
+"concept:c4>c5":"Check both signs: you can explain it, and you can solve a basic exercise.",
+"concept:c5>c6":"Yes to both: it works today. Spaced self-tests check that it stays.",
+"concept:c6>c7":"Recall works on a later day: you're ready for the exercises.",
+"concept:c5>g1x":"Not yet: find the exact sentence where your explanation or the exercise breaks.",
+"concept:g1x>g2x":"With the gap located, decide what kind of thing is missing.",
+"concept:g2x>g3x":"It relies on something you don't know yet. Go back one level.",
+"concept:g2x>g4x":"You know the parts but lack the intuition. A second explanation from another angle can give it.",
+"concept:g3x>c2":"With the prerequisite in place, rewrite the definitions in your words again.",
+"concept:g4x>c4":"With the new angle, try explaining aloud again.",
+"concept:g4x>g5x":"Still stuck: give AI your slides and your own explanation, so it corrects you from your course's source.",
+"concept:g5x>c4":"Corrected, try explaining aloud again without notes.",
+"proof:p0>p1":"A proof is about a specification, so make sure you know exactly what is promised first.",
+"proof:p1>p2":"With the spec clear and tested on inputs, look at the shape of the code. It decides the proof technique.",
+"proof:p2>p3":"A loop: the proof hinges on a loop invariant.",
+"proof:p2>p4":"Recursion: the proof follows the recursion by induction.",
+"proof:p2>p5":"Straight-line code: work backwards from the postcondition.",
+"proof:p3>p6":"With a candidate invariant, check each proof obligation it creates.",
+"proof:p4>p6":"With base case, hypothesis and step written, check that each obligation really holds.",
+"proof:p5>p6":"With the weakest precondition computed, check that it follows from what you're given.",
+"proof:p6>p7":"Check the result: does every obligation hold, and does Dafny verify it?",
+"proof:p7>p8":"Verified: write it cleanly, with one line on why it works.",
+"proof:p8>p9":"Written up: proved.",
+"proof:p7>f1":"It doesn't verify. Find which obligation fails before changing anything.",
+"proof:f1>f2":"With the failing obligation located, decide whether the invariant is false or just too weak.",
+"proof:f2>f4":"True but too weak: it doesn't carry enough information. Add the missing fact.",
+"proof:f2>f3":"False: some run breaks it. Trace a run to see where, and fix it.",
+"proof:f4>p6":"Strengthened: check every obligation again, since the new fact must also be maintained.",
+"proof:f3>p6":"Fixed: check every obligation again.",
+"proof:f3>f5":"Still failing after tracing: ask AI to check your invariant, not to write the proof.",
+"proof:f5>p6":"With the check done, go back through the obligations yourself.",
+"os:o0>o1":"Start with the course slides and lecture, because they set what you need to know.",
+"os:o1>o2":"After the slides, judge whether they were clear enough to try things.",
+"os:o2>o4":"Clear enough: confirm it hands-on with the man page and a tiny C test.",
+"os:o2>o3":"Not clear: a second explanation first, so the hands-on test has something to confirm.",
+"os:o3>o4":"With the second explanation, test it: predict, then run a tiny C program.",
+"os:o4>o5":"The behaviour is confirmed on a real system. Now apply it to the course exercises.",
+"os:o5>o6":"Check whether you can actually solve them.",
+"os:o6>o8":"You can: the course part is covered. Decide whether you have time for more.",
+"os:o6>o7":"You can't yet: have AI quiz you on the slides to find which part is missing.",
+"os:o7>o5":"With the gap found, try the exercises again.",
+"os:o8>o9":"No time or curiosity left: the course part is done, so stop here.",
+"os:o8>o10":"Time and curiosity left: go deeper with OSTEP or xv6.",
+"os:o10>o9":"After the deep dive: topic done.",
+"read:b0>b1":"Before reading, get a quick map of what the book covers and what it assumes.",
+"read:b1>b2":"With the map, compare what your sections assume with what you already know.",
+"read:b2>b8":"Your sections assume nothing you're missing, so skip the wild phase and go straight to reading.",
+"read:b2>b3":"The scan showed concepts these sections assume. Write them down before you look for material.",
+"read:b3>b4":"With a short list of gaps, choose how to build them: course materials, an AI dive, or both.",
+"read:b4>b5a":"Your usual first choice: a course already knows how to approach the topic and in what order.",
+"read:b4>b5b":"When there's no good course, or you want it at your level from the start, go straight to an AI dive.",
+"read:b5a>b5b":"Combine: when the course skips something you don't know, discuss that piece with AI, then go back to the course.",
+"read:b5a>b6":"With the course material, practise: do its exercises and try the concept yourself.",
+"read:b5b>b6":"Turn the discussion into practice: exercises and experiments as you go.",
+"read:b6>b7":"After practising, check whether you know enough to follow the sections you picked.",
+"read:b7>b8":"You're comfortable enough with what these sections assume. Go back to the book.",
+"read:b7>b7x":"One point still doesn't click. Stop on that exact point instead of pushing through it.",
+"read:b7x>b6":"With that point cleared, go back to the material and the exercises where you stopped.",
+"read:b8>b9":"As you read, pull out what the section gives you.",
+"read:b8>b3":"Suggestion: a section assumes something you don't have yet. Add it to the gap list, fill only that gap, then come back to the section.",
+"read:b9>b10":"With the section's value taken, decide whether you need another one.",
+"read:b10>b8":"You need another section: read it the same way, at your pace.",
+"read:b10>b12":"You got what you came for. Stop, even if the book has more pages.",
+"read:b10>b11":"Only if this concept matters for a career goal: a recognised certificate can show it. Optional.",
+"read:b11>b12":"Certificate or not, you have the depth you came for."
+};
+function connText(fid,f,t){return CONN[fid+":"+f+">"+t]||""}
+/* key "flow:from>to": what taking this outcome can tell you about your reasoning (hedged, never a verdict) */
+const REVEAL={
+"leet:l4>l3":"There's still a part of the answer you can't explain yet. That gap is what the next example should aim at.",
+"leet:l4>l5":"You can explain why the answers are what they are, so your model of the problem is probably sound enough to choose a way in.",
+"leet:l5>l6a":"You may have seen this structure before, or its structure was simply clear to you. Both are good starts; the tests will show whether the match is exact.",
+"leet:l5>l6b":"You have a concrete procedure of your own. Whether it's fast is a later question.",
+"leet:l5>l6c":"Your current examples don't expose the structure yet. That's about the examples, not about you.",
+"leet:l6c>l6r":"The amount of data wasn't the obstacle, so the way it's drawn or understood probably is.",
+"leet:l6r>l6d":"A better picture didn't help, so the gap may be in what you think the problem asks.",
+"leet:l6d>l5":"A detail you'd misread may explain why the earlier steps didn't click.",
+"leet:l6d>l6e":"Your reading seems right and you still have no way in, which suggests a missing idea rather than a misunderstanding.",
+"leet:l6e>l5":"The source supplied one missing piece. Naming it tells you what to look for next time.",
+"leet:l6e>l6x":"The explanation didn't land. That's about the fit between you and this source, or a prerequisite, not a verdict on your ability.",
+"leet:l6x>l6p":"You can point to something the source takes for granted, so the gap is likely a specific prerequisite.",
+"leet:l6x>l6s":"You follow the pieces but not how they connect, so the explanation's style may be what doesn't fit.",
+"leet:l8c>l7":"On the inputs you tried, your idea and your code agree. Inputs you didn't try can still fail, so the final edge checks stay.",
+"leet:l8c>l8w":"Something in the reading, the idea or the code doesn't hold for this input. The trace will show which; a wrong output alone doesn't.",
+"leet:l8d>l8":"Your reasoning held on this input; the translation into code didn't. The idea stays.",
+"leet:l8d>l5":"An assumption in your idea doesn't hold for this input. The counterexample shows which one, so the next idea can avoid it.",
+"leet:l8d>l6d":"You were solving a slightly different problem from the one asked. That also explains why the code looked right to you.",
+"leet:l7>l8s":"Your first idea already fits the input sizes.",
+"leet:l7>l9":"Your idea is correct but repeats work somewhere. That repeated work is your optimization target.",
+"leet:l10>l8o":"You pushed your own idea past its bottleneck.",
+"leet:l10>l12":"You know exactly where your optimization stops, which makes one precise question possible.",
+"leet:l13>l8o":"With the push, your own idea now fits. The missing piece is something you can name for the archive.",
+"leet:l13>l15":"The fix may need a different approach rather than a tweak of yours. Seeing one is learning, not losing your idea.",
+"leet:l8o>l8w":"The optimization changed what the code computes for some input, not just how fast.",
+"leet:l8s>l14":"The boundaries you thought about hold.",
+"leet:l8s>l8w":"There's a boundary your reasoning or your code didn't cover yet.",
+"read:b2>b8":"What these sections assume, you already have. The wild phase would only delay the reading.",
+"read:b2>b3":"These sections assume specific things you don't have yet. That's about this book's starting point, not your ability.",
+"read:b7>b8":"The wild phase gave you what these sections need. More preparation now would delay the depth you came for.",
+"read:b7>b7x":"There's one specific point missing, not the whole topic. Naming it makes the fix short.",
+"read:b8>b3":"The scan missed one thing this section assumes. That's normal: some prerequisites only show up when you read closely.",
+"read:b10>b8":"You know which part of the book you need next.",
+"read:b10>b12":"You took what you needed. The rest of the book stays there for later."};
+function revText(fid,f,t){return REVEAL[fid+":"+f+">"+t]||""}
+/* ============ Order, connection panel and the story ============ */
+function stepNums(F){const o=[...F.nodes].sort((a,b)=>a.r-b.r||a.c-b.c),M={};o.forEach((n,i)=>M[n.id]=i+1);return M}
+const KWORD={ok:"works / yes",no:"fails / no",lp:"loop back",n:"then"};
+function selectEdge(f,t){if(cur.node&&cur.node!==f&&!cur.edge)trail.push(cur.node);cur.node=f;cur.edge=f+">"+t;drawFlow();drawPanel();drawStory();revealSel();
+ if(window.innerWidth<=980)$("#panel").scrollIntoView({behavior:"smooth",block:"start"})}
+function stepRef(F,N,NUM,id){const n=N[id],c=catOf(F.id,n);return `<span class="wf-ref cat-${c}"><i>${String(NUM[id]).padStart(2,"0")}</i>${esc(n.t)}</span>`}
+function drawEdgePanel(F,N){
+ const [f,t]=cur.edge.split(">"),e=F.edges.find(x=>x[0]===f&&x[1]===t);if(!e){cur.edge=null;return false}
+ const NUM=stepNums(F),k=e[2],l=e[3],txt=connText(F.id,f,t),cat=catOf(F.id,N[t]);
+ let h=`<div class="tags"><span class="wf-tag conn ${k}">Connection · ${KWORD[k]}</span>${l?`<span class="wf-tag">if: ${esc(l)}</span>`:""}</div>`;
+ h+=`<div class="wf-hop"><button class="wf-hopn" data-node="${f}">${stepRef(F,N,NUM,f)}</button><div class="wf-hopl ${k}" aria-hidden="true"><span>${k==="lp"?"↺":"↓"}</span>${l?`<b>${esc(l)}</b>`:""}</div><button class="wf-hopn" data-node="${t}">${stepRef(F,N,NUM,t)}</button></div>`;
+ h+=`<h4>Why this leads on</h4><p class="wf-why">${esc(txt)}</p>`;
+ const rv=revText(F.id,f,t);if(rv)h+=`<div class="wf-rev"><h4>What this outcome can tell you</h4><p style="margin:4px 0 0">${esc(rv)}</p></div>`;
+ if(k==="lp")h+=`<p class="wf-small">This is a loop back: you return to step ${NUM[t]} with more than you had the first time.</p>`;
+ const sib=F.edges.filter(x=>x[0]===f&&x[1]!==t);
+ if(sib.length)h+=`<h4>Other ways out of step ${NUM[f]}</h4>${sib.map(x=>`<button class="wf-btn wf-conn ${x[2]}" data-f="${x[0]}" data-t="${x[1]}">${x[3]?`<b>${esc(x[3])}</b>`:""}<span>→ ${String(NUM[x[1]]).padStart(2,"0")} ${esc(N[x[1]].t)}</span></button>`).join("")}`;
+ h+=`<p style="margin-top:14px"><button class="wf-btn" data-node="${f}">← Step ${NUM[f]}</button><button class="wf-btn pri" data-node="${t}">Go to step ${NUM[t]} →</button></p>`;
+ const P=$("#panel");P.className="wf-panel edge cat-"+cat;P.innerHTML=h;
+ P.querySelectorAll("[data-node]").forEach(b=>b.onclick=()=>select(b.dataset.node,true));
+ P.querySelectorAll(".wf-conn").forEach(b=>b.onclick=()=>selectEdge(b.dataset.f,b.dataset.t));
+ return true}
+function drawStory(){
+ const S=$("#story");if(!S)return;const F=FLOWS.find(f=>f.id===cur.flow),N={};F.nodes.forEach(n=>N[n.id]=n);const NUM=stepNums(F);
+ const order=[...F.nodes].sort((a,b)=>NUM[a.id]-NUM[b.id]);
+ S.innerHTML=`<h2>${esc(F.name)}, read as one story</h2><p class="wf-small">Every step in order, with what carries you from each one to the next. Click a step or a connection to show it in the diagram.</p><ol class="wf-storylist">${order.map(n=>{const c=catOf(F.id,n),outs=F.edges.filter(e=>e[0]===n.id);
+  return `<li class="cat-${c}${cur.node===n.id&&!cur.edge?" on":""}"><button class="wf-sstep" data-node="${n.id}"><i>${String(NUM[n.id]).padStart(2,"0")}</i>${catIcon(c)}<span>${esc(n.t)}</span></button>${n.rev?`<span class="wf-srev">${esc(n.rev[0])}</span>`:""}${outs.map(e=>`<button class="wf-slink ${e[2]}${cur.edge===e[0]+">"+e[1]?" on":""}" data-f="${e[0]}" data-t="${e[1]}"><span class="to">${e[2]==="lp"?"↺":"→"} ${e[3]?`<b>${esc(e[3])}</b> `:""}${String(NUM[e[1]]).padStart(2,"0")} ${esc(N[e[1]].t)}</span><span class="tx">${esc(connText(F.id,e[0],e[1]))}</span>${revText(F.id,e[0],e[1])?`<span class="rv">${esc(revText(F.id,e[0],e[1]))}</span>`:""}</button>`).join("")}</li>`}).join("")}</ol>`;
+ const toTop=()=>{if(window.innerWidth>980)$(".wf-grid").scrollIntoView({behavior:"smooth",block:"start"})};
+ S.querySelectorAll(".wf-sstep").forEach(b=>b.onclick=()=>{select(b.dataset.node,true);toTop()});
+ S.querySelectorAll(".wf-slink").forEach(b=>b.onclick=()=>{selectEdge(b.dataset.f,b.dataset.t);toTop()});
+}
+
+/* ============ Timer ============ */
+const T={node:null,end:0,left:0,run:false,label:"",iv:null,ctx:null};
+function startT(key,n,min){
+ try{T.ctx=T.ctx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+ if(T.node!==key||!T.left){T.left=min*60000}
+ T.node=key;T.label=n.t;T.end=Date.now()+T.left;T.run=true;clearInterval(T.iv);T.iv=setInterval(tick,250);tick();drawPanel();
+}
+function pauseT(){T.left=Math.max(0,T.end-Date.now());T.run=false;clearInterval(T.iv);chip();drawPanel()}
+function stopT(){T.run=false;T.left=0;T.node=null;clearInterval(T.iv);$("#chip").hidden=true;drawPanel()}
+function tick(){const ms=T.end-Date.now();if(ms<=0){T.run=false;T.left=0;clearInterval(T.iv);beep();chip(true);return}chip()}
+function fmt(ms){const s=Math.ceil(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function chip(up){const c=$("#chip");c.hidden=false;c.classList.toggle("up",!!up);
+ if(up){const [fid,nid]=T.node.split(":"),F=FLOWS.find(f=>f.id===fid),e=F.edges.find(x=>x[0]===nid&&x[2]==="no");
+  c.textContent=`Time's up: ${T.label}${e?" → if it didn't work: "+F.nodes.find(x=>x.id===e[1]).t:" → decide your next step"}`;}
+ else c.textContent=`⏱ ${fmt(T.run?T.end-Date.now():T.left)} ${T.label}${T.run?"":" (paused)"}`;
+ c.onclick=()=>{const [fid,nid]=T.node.split(":");location.hash=`#flow/${fid}/${nid}`};}
+function beep(){try{const o=T.ctx.createOscillator(),g=T.ctx.createGain();o.frequency.value=660;o.connect(g);g.connect(T.ctx.destination);g.gain.setValueAtTime(.2,T.ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,T.ctx.currentTime+1.2);o.start();o.stop(T.ctx.currentTime+1.2)}catch(e){}if(navigator.vibrate)navigator.vibrate([200,100,200])}
+
+/* ============ Views ============ */
+function drawHome(){
+ $("#flowcards").innerHTML=FLOWS.map(f=>`<a class="wf-card" href="#flow/${f.id}"><div class="top"><b>${esc(f.name)}</b><span class="wf-tag ${f.status==="confirmed"?"own":"sug"}">${f.status==="confirmed"?"your flow":"draft"}</span></div><span>${esc(f.blurb)}</span><div class="wf-dots" aria-label="Step types in this flow">${CAT_ORDER.filter(k=>k!=="start"&&f.nodes.some(n=>catOf(f.id,n)===k)).map(k=>catChip(k,1)).join("")}</div></a>`).join("");
+}
+function drawResources(){
+ const R=RES();const order=["course","docs","shallow","deep","video","book","paper","code","human"];
+ let h=`<h2>Which resource, when</h2><p>Course material first for coursework. Depth goes up as you go down the list.</p>`;
+ h+=order.filter(k=>R[k]).map(k=>`<div class="wf-card"><b>${esc(R[k].t)}</b><div><b style="display:inline;font:600 13px var(--sans)">When:</b> ${esc(R[k].when)}</div><div><span>${esc(R[k].use)}</span></div>${(R[k].links||[]).length?`<div>${R[k].links.map(l=>`<a href="${esc(l.url)}">${esc(l.name)}</a>`).join(" · ")}</div>`:""}</div>`).join("");
+ if(R.ai)h+=`<h2>AI: when, for what, limits</h2><div class="wf-card"><div><b style="display:inline;font:600 13px var(--sans)">When:</b> ${esc(R.ai.when)}</div><div><b style="display:inline;font:600 13px var(--sans)">For:</b> ${esc(R.ai.use)}</div><div><b style="display:inline;font:600 13px var(--sans)">Limits:</b> ${esc(R.ai.limits)}</div><div><b style="display:inline;font:600 13px var(--sans)">Examples</b> <span>(alphabetical, not ranked):</span> ${(R.ai.tools||[]).map(t=>`<a href="${esc(t.url)}">${esc(t.name)}</a>`).join(" · ")}</div></div>`;
+ if(R.os)h+=`<h2>${esc(R.os.t)}</h2><div class="tablewrap"><table><thead><tr><th>Need</th><th>Go to</th><th>When or link</th></tr></thead><tbody>${R.os.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${/^https?:/.test(r[2])?`<a href="${esc(r[2])}">open</a>`:esc(r[2])}</td></tr>`).join("")}</tbody></table></div>`;
+ h+=`<h2>Edit these lists</h2><p>Change tools, links and guidelines here. Saved in this browser.</p><textarea class="wf-ta" id="resj" style="min-height:220px;font-family:var(--mono,monospace);font-size:12px" aria-label="Resource lists as JSON">${esc(JSON.stringify(R,null,1))}</textarea><button class="wf-btn pri" id="ress">Save lists</button><button class="wf-btn" id="resr">Restore defaults</button> <span id="resm" role="status"></span>`;
+ $("#v-resources").innerHTML=h;
+ $("#ress").onclick=()=>{try{ED.res=JSON.parse($("#resj").value);save();drawResources();$("#resm").textContent="Saved."}catch(e){$("#resm").textContent="That isn't valid JSON: "+e.message}};
+ $("#resr").onclick=()=>{ED.res=null;save();drawResources()};
+}
+function drawGrow(){
+ const ev=(c,t)=>`<span class="wf-ev ${c}">${t}</span>`;
+ const D='<a class="src" href="https://doi.org/10.1177/1529100612453266">Dunlosky 2013</a>';
+ let h=`<h2>Techniques with research behind them</h2><p>Ratings from a review of 10 learning techniques ${D}.</p>
+<div class="wf-card"><b>Practice testing ${ev("hi","high utility")}</b>Test yourself with recall from memory, not rereading. Recall formats beat recognition formats. ${D}</div>
+<div class="wf-card"><b>Distributed practice ${ev("hi","high utility")}</b>Spread sessions over days instead of cramming. ${D}</div>
+<div class="wf-card"><b>Self-explanation ${ev("op","moderate utility")}</b>Explain each step and how it links to what you know. ${D}</div>
+<div class="wf-card"><b>Elaborative interrogation ${ev("op","moderate utility")}</b>Ask "why is this true?" about each fact. ${D}</div>
+<div class="wf-card"><b>Interleaved practice ${ev("op","moderate utility")}</b>Mix problem types in one session, best once you have basic competence. ${D}</div>
+<div class="wf-card"><b>Rereading, highlighting, summarizing ${ev("lo","low utility")}</b>Fine as support, weak as your main method. ${D}</div>
+<div class="wf-card"><b>If-then plans ${ev("hi","meta-analysis")}</b>"If it's 7 a.m. Sunday, then I open the OS exercises." 94 studies, medium-to-large effect on reaching goals (d = 0.65). <a class="src" href="https://doi.org/10.1016/S0065-2601(06)38002-1">Gollwitzer and Sheeran 2006</a></div>
+<h2>From authors (opinion, not research)</h2>
+<div class="wf-card"><b>Systems over goals ${ev("op","author view")}</b>"You do not rise to the level of your goals. You fall to the level of your systems." James Clear, <a href="https://jamesclear.com/atomic-habits">Atomic Habits</a></div>
+<div class="wf-card"><b>Deep work ${ev("op","author view")}</b>"Professional activities performed in a state of distraction-free concentration that push your cognitive capabilities to their limit." Cal Newport, <a href="https://calnewport.com/deep-work-rules-for-focused-success-in-a-distracted-world/">Deep Work</a></div>
+<h2>Reminders in your own words</h2>
+<div class="wf-card"><b>A complete system means not fearing failure</b><span>You said it: you know exactly what to do, even if you fail.</span></div>
+<div class="wf-card"><b>A working implementation is a win</b><span>From your LeetCode flow.</span></div>
+<div class="wf-card"><b>Keep your own reasoning</b><span>Archive your solution even when better ones exist. It helps later.</span></div>
+<div class="wf-card"><b>Exploring examples counts as trying</b><span>Opening a solution after that is a legitimate next step.</span></div>
+<h2>Optional: good places to pause</h2><p>Suggestions only. None of the flows require a stop: in good shape you can do it all in one day.</p>
+<ul><li>After your brute force works, before optimizing.</li><li>After writing your hypotheses, so you can pick them up later.</li><li>Before the AI optimization talk, if you want a fresh look at your idea.</li><li>Before a long deep dive, when time is short.</li></ul>
+<h2>My notes from books</h2><p>Add techniques from your self-development books here, with the book and page.</p><textarea class="wf-ta" id="grown" style="min-height:120px" aria-label="Notes from books">${esc(ED.grow||"")}</textarea>`;
+ $("#v-grow").innerHTML=h;$("#grown").oninput=e=>{ED.grow=e.target.value;save()};
+}
+
+/* ============ Daily quote (refreshes per local day, in your browser) ============ */
+const QK="wf-quote";
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function showQuote(q,note){const el=$("#quote");el.querySelector("q").textContent=q.q;el.querySelector("p").innerHTML=`${q.link?`<a href="${esc(q.link)}">${esc(q.a)}</a>`:esc(q.a)}${note?" · "+esc(note):""} · <span>from the free Quotable API, attribution as it lists it, <a href="https://en.wikiquote.org/w/index.php?search=${encodeURIComponent(q.q)}">check it</a></span>`}
+async function loadQuote(){
+ const t=today();let c=null;try{c=JSON.parse(localStorage.getItem(QK))}catch(e){}
+ if(c&&c.date===t){showQuote(c);return}
+ const [y,m,d]=t.split("-").map(Number),day=Math.floor(Date.UTC(y,m-1,d)/864e5);
+ try{
+  const ctl=new AbortController();setTimeout(()=>ctl.abort(),8000);
+  const r=await fetch(`https://api.quotable.kurokeita.dev/api/quotes?limit=10&page=${day%200+1}`,{signal:ctl.signal});
+  if(!r.ok)throw new Error(r.status);const j=await r.json(),arr=j.data||[];if(!arr.length)throw new Error("empty");
+  const x=arr[(day*7)%arr.length],q={date:t,q:x.content,a:x.author&&x.author.name||"Unknown",link:x.author&&x.author.link||""};
+  try{localStorage.setItem(QK,JSON.stringify(q))}catch(e){}showQuote(q);
+ }catch(e){
+  if(c)showQuote(c,"offline, saved from "+c.date);
+  else{const el=$("#quote");el.querySelector("q").textContent="You do not rise to the level of your goals. You fall to the level of your systems.";el.querySelector("p").innerHTML='James Clear, <a href="https://jamesclear.com/atomic-habits">Atomic Habits</a> · quote service unreachable, showing a saved one'}
+ }
+}
+function scheduleMidnight(){const n=new Date(),nx=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,5);setTimeout(()=>{loadQuote();scheduleMidnight()},nx-n)}
+
+/* ============ Routing ============ */
+function route(){
+ const p=(location.hash||"#home").slice(1).split("/");let v=p[0]||"home";if(!["home","flow","resources","grow"].includes(v))v="home";
+ document.querySelectorAll(".wf-view").forEach(s=>s.hidden=s.id!=="v-"+v);
+ document.querySelectorAll(".wf-nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.v===v)||a.setAttribute("aria-current",a.dataset.v===v?"page":"false"));
+ document.querySelectorAll(".wf-nav a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ hideTip();
+ if(v==="flow"){
+  const fid=FLOWS.some(f=>f.id===p[1])?p[1]:"stuck";if(fid!==cur.flow){trail=[];cur.node=null;cur.edge=null}cur.flow=fid;
+  const F=FLOWS.find(f=>f.id===fid);if(p[2]&&F.nodes.some(n=>n.id===p[2]))cur.node=p[2];if(!cur.node)cur.node=F.nodes[0].id;
+  $("#flowtabs").innerHTML=FLOWS.map(f=>`<a href="#flow/${f.id}" aria-current="${f.id===fid}">${esc(f.name)}${f.status==="draft"?"<small>draft</small>":""}</a>`).join("");
+  const b=$("#banner");b.className="wf-banner"+(F.status==="draft"?" draft":"");
+  b.innerHTML=F.status==="confirmed"?`<b>Your confirmed flow.</b> Steps you described are marked "your step"; anything I added is marked "suggestion" with a dashed border.`:`<b>Draft for us to discuss.</b> These are my suggestions, not your agreed workflow. Tell me what you do now and I'll adapt it. Timers are editable defaults.`;
+  cur.edge=null;drawFlow();drawPanel();drawStory();
+ }
+ if(v==="resources")drawResources();if(v==="grow")drawGrow();if(v==="home")drawHome();
+}
+window.addEventListener("hashchange",route);
+
+/* ============ Export / import ============ */
+$("#exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(ED,null,1)],{type:"application/json"}));a.download="my-workflow-edits.json";a.click()};
+$("#imp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{ED=Object.assign({min:{},notes:{},res:null,grow:""},JSON.parse(t));save();route()}catch(x){alert("That file isn't valid.")}})};
+$("#rst").onclick=()=>{if(confirm("Reset all your timers, notes and resource edits?")){ED={min:{},notes:{},res:null,grow:""};save();route()}};
+
+$("#zo").onclick=()=>setZoom(-1);$("#zi").onclick=()=>setZoom(1);$("#zr").onclick=()=>setZoom("fit");
+$("#headcats").innerHTML=CAT_ORDER.filter(k=>k!=="start").map(k=>catChip(k)).join("");
+route();loadQuote();scheduleMidnight();
+</script>
+</body></html>
