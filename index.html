@@ -49,15 +49,34 @@ body.wf .wf-nav a[aria-current=page]{color:var(--wf-bg)}
 .wf-cat svg{width:20px;height:20px;flex:none;border-radius:50%;background:var(--c);padding:3px;box-sizing:border-box;fill:none;stroke:var(--wf-card);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .wf-cat.mini{padding:3px;gap:0}
 .cat-start{--c:var(--c-start)}.cat-understand{--c:var(--c-understand)}.cat-think{--c:var(--c-think)}.cat-decide{--c:var(--c-decide)}.cat-plan{--c:var(--c-plan)}.cat-code{--c:var(--c-code)}.cat-check{--c:var(--c-check)}.cat-lookup{--c:var(--c-lookup)}.cat-ai{--c:var(--c-ai)}.cat-link{--c:var(--c-link)}
-.wf-grid{display:grid;grid-template-columns:minmax(0,1502px) 360px;justify-content:center;gap:18px;align-items:start}
+.wf-grid{display:grid;grid-template-columns:minmax(0,1502px);justify-content:center;gap:18px;align-items:start}
 .wf-mapbox{position:relative}
-.wf-zoom{position:absolute;top:10px;right:10px;z-index:5;display:flex;gap:4px;background:var(--wf-card);border:1px solid var(--wf-rule);border-radius:12px;padding:4px;box-shadow:var(--shadow)}
+.wf-tools{position:absolute;top:10px;right:10px;bottom:22px;z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none;max-width:calc(100% - 20px)}
+.wf-tools>*{pointer-events:auto}
+.wf-dock{display:flex;flex-direction:column;align-items:flex-end;min-height:0;max-width:100%}
+.wf-pill{display:flex;align-items:center;gap:8px;max-width:min(360px,100%);font:600 13.5px var(--wf-sans);padding:5px 10px 5px 5px;border:1px solid color-mix(in srgb,var(--c,var(--wf-ink)) 45%,var(--wf-rule));border-left:5px solid var(--c,var(--wf-ink));border-radius:12px;background:color-mix(in srgb,var(--c,var(--wf-ink)) 9%,var(--wf-card));color:var(--wf-ink);cursor:pointer;box-shadow:var(--shadow);text-align:left}
+.wf-pill[hidden]{display:none}
+.wf-pill:hover{border-color:var(--c,var(--wf-ink))}
+.wf-pill:focus-visible,.wf-dockmin:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wf-pill .ic svg{display:block;width:24px;height:24px;border-radius:50%;background:var(--c);padding:4px;box-sizing:border-box;fill:none;stroke:var(--wf-card);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wf-pill .ic.edge{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--wf-card);font:700 13px var(--wf-mono)}
+.wf-pill .tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wf-pill .tx b{font:700 11px var(--wf-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--wf-muted);margin-right:6px}
+.wf-pill .ex{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;color:var(--wf-muted)}
+.wf-dockpanel{display:flex;flex-direction:column;width:min(400px,100%);min-height:0;max-height:100%;border:1px solid var(--wf-rule);border-top:5px solid var(--c,var(--wf-ink));border-radius:16px;background:var(--wf-card);box-shadow:0 2px 6px rgba(20,20,30,.08),0 16px 40px rgba(20,20,30,.16);overflow:hidden}
+.wf-dockpanel[hidden]{display:none}
+.wf-dockbar{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-bottom:1px solid var(--wf-rule);font:600 13px var(--wf-sans);background:color-mix(in srgb,var(--c,var(--wf-ink)) 7%,var(--wf-card))}
+.wf-dockbar .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wf-dockmin{flex:none;width:34px;height:30px;border:1px solid var(--wf-rule);border-radius:8px;background:var(--wf-card);color:var(--wf-ink);font:700 18px/1 var(--wf-sans);cursor:pointer}
+.wf-dockmin:hover{background:var(--wf-soft)}
+.wf-dockpanel .wf-panel{position:static;max-height:none;overflow:auto;min-height:0;flex:0 1 auto;border:0;border-radius:0;box-shadow:none}
+.wf-zoom{display:flex;gap:4px;background:var(--wf-card);border:1px solid var(--wf-rule);border-radius:12px;padding:4px;box-shadow:var(--shadow)}
 .wf-zoom button{font:600 14px var(--wf-sans);min-width:34px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--wf-ink);cursor:pointer}
 .wf-zoom button:hover{background:var(--wf-soft)}
 .wf-map{overflow:auto;border:1px solid var(--wf-rule);border-radius:18px;background-color:var(--wf-card);background-image:radial-gradient(color-mix(in srgb,var(--wf-muted) 22%,transparent) 1px,transparent 1.2px);background-size:22px 22px;box-shadow:var(--shadow);-webkit-overflow-scrolling:touch;max-height:calc(100vh - 120px)}
 .wf-map svg{display:block;width:100%;height:auto;min-width:1500px}
 .wf-map.zoomed svg{min-width:0;max-width:none}
-.wf-panel{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;border:1px solid var(--wf-rule);border-top:5px solid var(--c,var(--wf-ink));border-radius:18px;background:var(--wf-card);padding:16px 18px 18px;font:14.5px/1.55 var(--wf-sans);box-shadow:var(--shadow)}
+.wf-panel{overflow:auto;background:var(--wf-card);padding:16px 18px 18px;font:14.5px/1.55 var(--wf-sans);box-shadow:var(--shadow)}
 .wf-panel .tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .wf-panel h3{font:600 23px/1.2 var(--wf-serif);margin:10px 0 6px}
 .wf-panel p{margin:6px 0}
@@ -196,8 +215,8 @@ svg .eg.adj .cd{stroke-width:3}
 .wf-rev ul{margin:4px 0 0;padding-left:18px}
 .wf-rev li{margin:3px 0;font-size:14.5px;line-height:1.5}
 @media (min-width:1600px){body.wf .wrap.wf-wide{padding-left:14px;padding-right:14px}.wf-grid{gap:14px}}
-@media (max-width:980px){.wf-grid{grid-template-columns:minmax(0,1fr)}.wf-panel{position:static;max-height:none}.wf-map{max-height:72vh}}
-@media (max-width:600px){.wf-zoom{position:static;width:max-content;margin:0 0 8px auto}body.wf .lede{font-size:16px}.wf-head{padding:18px 16px 14px;border-radius:16px}.wf-quote{padding:16px 16px 14px 46px}.wf-quote::before{left:12px;font-size:52px}.wf-quote q{font-size:19px}.wf-map{border-radius:14px}.wf-legend .ln{display:none}.wf-head .wf-dots{display:none}body.wf h1{font-size:27px}.wf-legend .sep{display:none}}
+@media (max-width:980px){.wf-grid{grid-template-columns:minmax(0,1fr)}.wf-map{max-height:72vh}}
+@media (max-width:600px){.wf-tools{position:static;max-width:none;margin:0 0 8px}.wf-dock{align-self:stretch;align-items:stretch}.wf-pill{max-width:100%}.wf-dockpanel{width:auto;max-height:65vh}.wf-zoom{width:max-content}body.wf .lede{font-size:16px}.wf-head{padding:18px 16px 14px;border-radius:16px}.wf-quote{padding:16px 16px 14px 46px}.wf-quote::before{left:12px;font-size:52px}.wf-quote q{font-size:19px}.wf-map{border-radius:14px}.wf-legend .ln{display:none}.wf-head .wf-dots{display:none}body.wf h1{font-size:27px}.wf-legend .sep{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
 </style>
 </head>
@@ -232,8 +251,7 @@ svg .eg.adj .cd{stroke-width:3}
 <div class="wf-banner" id="banner"></div>
 <div class="wf-legend" id="legend" aria-label="Legend"></div>
 <div class="wf-grid">
-<div class="wf-mapbox"><div class="wf-zoom" role="group" aria-label="Diagram zoom"><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zr" aria-label="Reset zoom">Reset</button><button type="button" id="zi" aria-label="Zoom in">+</button></div><div class="wf-map" id="map"></div></div>
-<aside class="wf-panel" id="panel" aria-live="polite"></aside>
+<div class="wf-mapbox"><div class="wf-tools"><div class="wf-zoom" role="group" aria-label="Diagram zoom"><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zr" aria-label="Reset zoom">Reset</button><button type="button" id="zi" aria-label="Zoom in">+</button></div><div class="wf-dock" id="dock"><button type="button" class="wf-pill" id="pill" aria-expanded="false" aria-controls="dockpanel" title="Show the step's explanation"></button><div class="wf-dockpanel" id="dockpanel" role="region" aria-label="Step explanation" hidden><div class="wf-dockbar"><span class="tx" id="docktx"></span><button type="button" class="wf-dockmin" id="dockmin" aria-label="Minimize the explanation" title="Minimize">−</button></div><aside class="wf-panel" id="panel" aria-live="polite"></aside></div></div></div><div class="wf-map" id="map"></div></div>
 </div>
 <section class="wf-story" id="story" aria-label="The flow as one story"></section>
 </section>
@@ -559,7 +577,8 @@ function drawFlow(){
  });
 }
 function revealSel(){const M=$("#map"),g=M.querySelector(".eg.sel .cd")||M.querySelector(".nd.sel");if(!g)return;const r=g.getBoundingClientRect(),m=M.getBoundingClientRect();
- if(r.left<m.left||r.right>m.right)M.scrollLeft+=r.left-m.left-(m.width-r.width)/2;
+ const D=$("#dockpanel"),cover=dockOpen&&window.innerWidth>600?D.getBoundingClientRect().width+20:0,vw=m.width-cover;
+ if(r.left<m.left||r.right>m.left+vw)M.scrollLeft+=r.left-m.left-(vw-r.width)/2;
  if(r.top<m.top||r.bottom>m.bottom)M.scrollTop+=r.top-m.top-(m.height-r.height)/2}
 function setZoom(z){const s=$("#map svg");if(!s)return;const VW=s.viewBox.baseVal.width;
  if(z==="fit")zoom=null;else{const curW=s.getBoundingClientRect().width/VW;const fitW=Math.min(.38,($("#map").clientWidth-4)/VW);zoom=Math.max(fitW,Math.min(2,Math.round((curW*(z>0?1.35:1/1.35))*1000)/1000))}
@@ -584,8 +603,21 @@ $("#tip").addEventListener("mouseleave",()=>{if(!tipPinned)hideTip()});
 function select(id,push){
  if(push&&cur.node&&cur.node!==id)trail.push(cur.node);
  cur.node=id;cur.edge=null;history.replaceState(null,"",`#flow/${cur.flow}/${id}`);drawFlow();drawPanel();drawStory();if(push)revealSel();
- if(window.innerWidth<=900&&push)$("#panel").scrollIntoView({behavior:"smooth",block:"start"});
+ if(window.innerWidth<=600&&push&&dockOpen)$("#dock").scrollIntoView({behavior:"smooth",block:"start"});
 }
+/* The explanation lives in a dock at the diagram's top right: a small named rectangle that expands, and a − that minimizes it */
+let dockOpen=false;
+function dockLabel(cat,head,title,edge){
+ const ic=edge?'<span class="ic edge" aria-hidden="true">→</span>':`<span class="ic">${catIcon(cat)}</span>`;
+ const P=$("#pill"),D=$("#dockpanel");P.className="wf-pill cat-"+cat;D.className="wf-dockpanel cat-"+cat;if(edge){P.style.setProperty("--c","var(--accent)");D.style.setProperty("--c","var(--accent)")}else{P.style.removeProperty("--c");D.style.removeProperty("--c")}
+ P.innerHTML=`${ic}<span class="tx"><b>${esc(head)}</b>${esc(title)}</span><svg class="ex" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>`;
+ P.setAttribute("aria-label",`${head}: ${title}. Show the explanation`);
+ $("#docktx").textContent=head+" · "+title}
+function setDock(open,focus){dockOpen=open;$("#pill").hidden=open;$("#pill").setAttribute("aria-expanded",String(open));$("#dockpanel").hidden=!open;
+ if(open){$("#panel").scrollTop=0;if(focus)$("#dockmin").focus();revealSel()}else if(focus)$("#pill").focus()}
+$("#pill").onclick=()=>setDock(true,true);
+$("#dockmin").onclick=()=>setDock(false,true);
+$("#dockpanel").addEventListener("keydown",e=>{if(e.key==="Escape"&&!tipPinned){e.stopPropagation();setDock(false,true)}});
 function drawPanel(){
  const F=FLOWS.find(f=>f.id===cur.flow),N={};F.nodes.forEach(n=>N[n.id]=n);
  const n=N[cur.node]||F.nodes[0];cur.node=n.id;
@@ -613,7 +645,7 @@ function drawPanel(){
  if(outs.length)h+=`<h4>Where it leads, and why</h4>${outs.map(e=>`<button class="wf-btn wf-next cat-${catOf(F.id,N[e[1]])}" data-to="${e[1]}">${e[3]?`<b class="${e[2]}">${esc(e[3])}</b>`:""}<span>→ ${String(NUM[e[1]]).padStart(2,"0")} ${esc(N[e[1]].t)}</span><small>${esc(connText(F.id,e[0],e[1]))}</small></button>`).join("")}`;
  if(trail.length)h+=`<button class="wf-btn" id="back">← Back</button>`;
  h+=`<h4>My notes</h4><textarea id="note" placeholder="What worked, what didn't, changes to this step">${esc(ED.notes[key]||"")}</textarea>`;
- const P=$("#panel");P.className="wf-panel cat-"+cat;P.innerHTML=h;
+ const P=$("#panel");P.className="wf-panel cat-"+cat;P.innerHTML=h;P.scrollTop=0;dockLabel(cat,"Step "+NUM[n.id],n.t);
  P.querySelectorAll(".wf-next").forEach(b=>b.onclick=()=>select(b.dataset.to,true));
  P.querySelectorAll(".wf-in").forEach(b=>b.onclick=()=>selectEdge(b.dataset.f,b.dataset.t));
  if($("#back"))$("#back").onclick=()=>{const p=trail.pop();cur.node=p;select(p,false)};
@@ -841,7 +873,7 @@ function revText(fid,f,t){return REVEAL[fid+":"+f+">"+t]||""}
 function stepNums(F){const o=[...F.nodes].sort((a,b)=>a.r-b.r||a.c-b.c),M={};o.forEach((n,i)=>M[n.id]=i+1);return M}
 const KWORD={ok:"works / yes",no:"fails / no",lp:"loop back",n:"then"};
 function selectEdge(f,t){if(cur.node&&cur.node!==f&&!cur.edge)trail.push(cur.node);cur.node=f;cur.edge=f+">"+t;drawFlow();drawPanel();drawStory();revealSel();
- if(window.innerWidth<=980)$("#panel").scrollIntoView({behavior:"smooth",block:"start"})}
+ if(window.innerWidth<=600&&dockOpen)$("#dock").scrollIntoView({behavior:"smooth",block:"start"})}
 function stepRef(F,N,NUM,id){const n=N[id],c=catOf(F.id,n);return `<span class="wf-ref cat-${c}"><i>${String(NUM[id]).padStart(2,"0")}</i>${esc(n.t)}</span>`}
 function drawEdgePanel(F,N){
  const [f,t]=cur.edge.split(">"),e=F.edges.find(x=>x[0]===f&&x[1]===t);if(!e){cur.edge=null;return false}
@@ -854,7 +886,7 @@ function drawEdgePanel(F,N){
  const sib=F.edges.filter(x=>x[0]===f&&x[1]!==t);
  if(sib.length)h+=`<h4>Other ways out of step ${NUM[f]}</h4>${sib.map(x=>`<button class="wf-btn wf-conn ${x[2]}" data-f="${x[0]}" data-t="${x[1]}">${x[3]?`<b>${esc(x[3])}</b>`:""}<span>→ ${String(NUM[x[1]]).padStart(2,"0")} ${esc(N[x[1]].t)}</span></button>`).join("")}`;
  h+=`<p style="margin-top:14px"><button class="wf-btn" data-node="${f}">← Step ${NUM[f]}</button><button class="wf-btn pri" data-node="${t}">Go to step ${NUM[t]} →</button></p>`;
- const P=$("#panel");P.className="wf-panel edge cat-"+cat;P.innerHTML=h;
+ const P=$("#panel");P.className="wf-panel edge cat-"+cat;P.innerHTML=h;P.scrollTop=0;dockLabel(cat,"Connection",`${NUM[f]} → ${NUM[t]} ${N[t].t}`,true);
  P.querySelectorAll("[data-node]").forEach(b=>b.onclick=()=>select(b.dataset.node,true));
  P.querySelectorAll(".wf-conn").forEach(b=>b.onclick=()=>selectEdge(b.dataset.f,b.dataset.t));
  return true}
@@ -863,7 +895,7 @@ function drawStory(){
  const order=[...F.nodes].sort((a,b)=>NUM[a.id]-NUM[b.id]);
  S.innerHTML=`<h2>${esc(F.name)}, read as one story</h2><p class="wf-small">Every step in order, with what carries you from each one to the next. Click a step or a connection to show it in the diagram.</p><ol class="wf-storylist">${order.map(n=>{const c=catOf(F.id,n),outs=F.edges.filter(e=>e[0]===n.id);
   return `<li class="cat-${c}${cur.node===n.id&&!cur.edge?" on":""}"><button class="wf-sstep" data-node="${n.id}"><i>${String(NUM[n.id]).padStart(2,"0")}</i>${catIcon(c)}<span>${esc(n.t)}</span></button>${n.rev?`<span class="wf-srev">${esc(n.rev[0])}</span>`:""}${outs.map(e=>`<button class="wf-slink ${e[2]}${cur.edge===e[0]+">"+e[1]?" on":""}" data-f="${e[0]}" data-t="${e[1]}"><span class="to">${e[2]==="lp"?"↺":"→"} ${e[3]?`<b>${esc(e[3])}</b> `:""}${String(NUM[e[1]]).padStart(2,"0")} ${esc(N[e[1]].t)}</span><span class="tx">${esc(connText(F.id,e[0],e[1]))}</span>${revText(F.id,e[0],e[1])?`<span class="rv">${esc(revText(F.id,e[0],e[1]))}</span>`:""}</button>`).join("")}</li>`}).join("")}</ol>`;
- const toTop=()=>{if(window.innerWidth>980)$(".wf-grid").scrollIntoView({behavior:"smooth",block:"start"})};
+ const toTop=()=>{$(".wf-grid").scrollIntoView({behavior:"smooth",block:"start"})};
  S.querySelectorAll(".wf-sstep").forEach(b=>b.onclick=()=>{select(b.dataset.node,true);toTop()});
  S.querySelectorAll(".wf-slink").forEach(b=>b.onclick=()=>{selectEdge(b.dataset.f,b.dataset.t);toTop()});
 }
