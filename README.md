@@ -4,11 +4,41 @@ A personal site that maps how I approach programming problems, new technologies,
 
 Live: https://asaphuclouvain.github.io/learning-workflows/
 
-## How it works
+## Where the content lives
 
-- The whole site is one static file, `index.html`, with no build step.
-- Edits made in the page are saved in the browser's localStorage, so they stay on that browser only.
-- Use the Export and Import buttons to move edits between browsers or into a new version of the site.
+Nothing on the pages is hard-coded. Every page is drawn from a config file, and each file starts with a guide to its fields:
+
+| File | What it holds |
+| --- | --- |
+| `config/flows.config.js` | Every flow: its steps (boxes) and connections (arrows) |
+| `config/resources.config.js` | The Resources page: sections, headings, field labels, cards, the table |
+| `config/grow.config.js` | The Grow page: sections, cards, lists, the notes box |
+| `config/site.config.js` | Header, home page texts, flow banners, footer, sources |
+
+## Editing in the page
+
+- **Flows:** the Edit tab has plain input fields to change a flow, add or remove steps and connections, or build a new flow from scratch. Below the form, all flows are also editable as JSON.
+- **Resources, Grow, site texts:** each has a JSON box at the bottom of its page (site texts are on Home), filled with what the page shows now.
+- **Import / export flow JSON:** on Home. A flow JSON file holds one flow, a list of flows, or `{"flows": [...]}`, in the same shape as `config/flows.config.js`. Try `examples/flow.example.json`.
+
+Edits are saved in the browser's localStorage, so they stay on that browser only. To make them the site's defaults, use **Download config file** on the Edit tab (or copy a page's JSON) and replace the matching file in `config/`. **Export edits / Import edits** in the footer move all edits between browsers.
+
+## Code layout
+
+No build step: classic scripts loaded in order by `index.html`, sharing one scope.
+
+- `css/site.css`: all styles
+- `js/state.js`: saved edits (localStorage) and small helpers
+- `js/model.js`: checks flows and turns the config shape into the shape the diagram code draws
+- `js/content.js`: Resources, Grow and site content, with their checks
+- `js/jsoneditor.js`: the reusable JSON box
+- `js/router.js`: `#view/args` routing; pages register with `registerView(name, render)`
+- `js/diagram.js`, `js/panel.js`, `js/story.js`, `js/tooltip.js`, `js/timer.js`: the flow page parts
+- `js/flowio.js`: flow JSON import / export, config file download
+- `js/views/*.js`: one file per page (home, flow, resources, grow, edit)
+- `js/main.js`: start-up
+
+To add a page: add `<section class="wf-view wf-sec" id="v-<name>" hidden>` and a nav link with `data-v="<name>"` to `index.html`, write `js/views/<name>.js` that calls `registerView("<name>", render)`, and load it before `js/main.js`.
 
 ## Run locally
 

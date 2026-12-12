@@ -1,0 +1,26 @@
+{
+  "id": "morning",
+  "name": "Morning session",
+  "status": "draft",
+  "summary": "A small example: import it from the home page to see a flow built from JSON.",
+  "steps": [
+    {"id": "start", "title": "Wake up and sit down", "type": "start", "category": "start", "column": "middle", "row": 0},
+    {"id": "pick", "title": "Pick the one task for this block", "type": "step", "category": "plan", "column": "middle", "row": 1, "minutes": 5,
+     "why": "One clear task keeps the first block from turning into planning."},
+    {"id": "work", "title": "Work on it", "type": "step", "category": "code", "column": "middle", "row": 2, "minutes": 50,
+     "how": ["Phone in another room", "Write down distractions instead of following them"]},
+    {"id": "done", "title": "Did it move forward?", "type": "decision", "category": "decide", "column": "middle", "row": 3},
+    {"id": "break", "title": "Music break", "type": "step", "category": "check", "column": "left", "row": 4, "minutes": 10},
+    {"id": "smaller", "title": "Make the task smaller", "type": "step", "category": "think", "column": "right", "row": 4},
+    {"id": "end", "title": "Next block", "type": "end", "category": "start", "column": "left", "row": 5}
+  ],
+  "connections": [
+    {"from": "start", "to": "pick", "kind": "then"},
+    {"from": "pick", "to": "work", "kind": "then"},
+    {"from": "work", "to": "done", "kind": "then"},
+    {"from": "done", "to": "break", "kind": "yes", "label": "yes", "why": "A finished block earns the planned break."},
+    {"from": "done", "to": "smaller", "kind": "no", "label": "not yet"},
+    {"from": "smaller", "to": "work", "kind": "loop"},
+    {"from": "break", "to": "end", "kind": "then"}
+  ]
+}
