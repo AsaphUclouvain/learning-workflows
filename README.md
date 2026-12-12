@@ -17,7 +17,7 @@ Nothing on the pages is hard-coded. Every page is drawn from a config file, and 
 
 ## Editing in the page
 
-- **Flows:** the Edit tab has plain input fields to change a flow, add or remove steps and connections, or build a new flow from scratch. Below the form, all flows are also editable as JSON.
+- **Flows:** the Edit tab has plain input fields to change a flow, add or remove steps and connections, or build a new flow from scratch. A **Fields / JSON** switch next to the flow picker lets you edit the current flow as JSON instead; it goes through the same checks and the same Save. Below the form, all flows are also editable as JSON.
 - **Resources, Grow, site texts:** each has a JSON box at the bottom of its page (site texts are on Home), filled with what the page shows now.
 - **Import / export flow JSON:** on Home. A flow JSON file holds one flow, a list of flows, or `{"flows": [...]}`, in the same shape as `config/flows.config.js`. Try `examples/flow.example.json`.
 

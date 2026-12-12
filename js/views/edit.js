@@ -1,8 +1,11 @@
 /* ============ Edit page: #edit/<flow id> ============
    Plain input fields over the same shape as config/flows.config.js.
    Changes go into a draft (EDIT); Save checks the draft and keeps it in this
-   browser. Reset goes back to the config file. */
+   browser. Reset goes back to the config file. The Fields / JSON switch shows
+   the current flow as the form or as one JSON box; both edit the same draft. */
 let EDIT=null; // {list: draft flows, i: flow being edited, dirty: unsaved changes}
+let ED_MODE="fields"; // how the current flow is edited: "fields" (the form) or "json" (one flow as JSON)
+let fjPending=false;  // the one-flow JSON box holds text not yet applied to the draft
 const REQUIRED=new Set(["id","name","status","title","type","column","row","from","to","kind"]);
 const edFlow=()=>EDIT.list[EDIT.i];
 function ensureEdit(){if(!EDIT)EDIT={list:clone(activeFlowsConfig()),i:0,dirty:false}}
@@ -24,11 +27,13 @@ function drawEdit([id]){
 function drawEdTop(){
  $("#ed-src").innerHTML=userFlowsActive()?`You're editing your flows saved in this browser${ED.flowsSaved?" on "+esc(new Date(ED.flowsSaved).toLocaleString()):""}. The site's defaults stay in <code>config/flows.config.js</code>.`:`You're editing the flows from <code>config/flows.config.js</code>. Saving keeps your version in this browser; download the config file to commit it.`;
  $("#ed-top").innerHTML=(EDIT.list.length?fld("Flow",`<select id="ed-pick">${EDIT.list.map((f,i)=>`<option value="${i}"${i===EDIT.i?" selected":""}>${esc(f.name||f.id||"(no name)")}</option>`).join("")}</select>`):"")+
+  (EDIT.list.length?`<div class="ed-mode" role="group" aria-label="Edit this flow with"><button class="ed-modeb" data-act="mode-fields" aria-pressed="${ED_MODE==="fields"}">Fields</button><button class="ed-modeb" data-act="mode-json" aria-pressed="${ED_MODE==="json"}">JSON</button></div>`:"")+
   `<button class="wf-btn" data-act="new-flow">New flow</button>`+(EDIT.list.length?`<button class="wf-btn" data-act="export-one">Export this flow JSON</button><button class="wf-btn" data-act="del-flow">Delete this flow</button>`:"");
 }
 function drawEdBody(){
- const F=edFlow(),B=$("#ed-body");
+ const F=edFlow(),B=$("#ed-body");fjPending=false;
  if(!F){B.innerHTML=`<p>No flows yet. Press <b>New flow</b> to start one.</p>`;return}
+ if(ED_MODE==="json"){drawEdFlowJson();return}
  B.innerHTML=`<fieldset class="ed-card"><legend>Flow</legend><div class="ed-grid">${inp("flow.id",F.id,"id (in the address)")}${inp("flow.name",F.name,"name")}${pick("flow.status",F.status,"status",FLOW_STATUSES)}${inp("flow.summary",F.summary,"summary","str",1)}</div></fieldset>
 <h3 class="ed-h">Steps</h3><div id="ed-steps"></div><button class="wf-btn" data-act="add-step">Add step</button>
 <h3 class="ed-h">Connections</h3><div id="ed-conns"></div><button class="wf-btn" data-act="add-conn">Add connection</button>`;
@@ -52,8 +57,35 @@ ${pick(p+"from",c.from,"from",ids,"choose")}${pick(p+"to",c.to,"to",ids,"choose"
 ${area(p+"why",c.why,"why it leads on")}${area(p+"whatItTellsYou",c.whatItTellsYou,"what it tells you")}</div>
 <button class="wf-btn ed-del" data-act="del-conn" data-i="${i}">Remove connection</button></fieldset>`}).join("")||`<p class="wf-small">No connections yet.</p>`;
 }
+/* ---- one flow as JSON: the same flow as the form, applied to the draft like a form edit ---- */
+const flowText=F=>JSON.stringify(F,null,2);
+function drawEdFlowJson(){
+ const F=edFlow();
+ $("#ed-body").innerHTML=`<fieldset class="ed-card"><legend>This flow as JSON</legend>
+<p class="wf-small ed-fjnote">The flow "<span id="ed-fjname">${esc(F.name||F.id)}</span>" in the shape of <code>config/flows.config.js</code>. <b>Apply</b> checks it and puts it in your draft; <b>Save</b> below applies it too and keeps it in this browser. Ctrl + Enter also applies.</p>
+<textarea class="wf-ta wf-json ed-fj" id="ed-fj" spellcheck="false" aria-label="This flow as JSON">${esc(flowText(F))}</textarea>
+<div class="ed-fjbar"><button class="wf-btn pri" data-act="fj-apply">Apply</button><button class="wf-btn" data-act="fj-revert">Undo JSON edits</button><span class="wf-jsonmsg" id="ed-fj-m" role="status"></span></div></fieldset>`;
+}
+function fjMsg(html,bad){const m=$("#ed-fj-m");if(m){m.innerHTML=html||"";m.classList.toggle("bad",!!bad)}}
+/* Check the JSON box and put its flow in the draft. Returns false (and says why) when it can't. */
+function applyFlowJson(){
+ const ta=$("#ed-fj");if(!ta||!fjPending)return true;
+ let F;try{F=JSON.parse(ta.value)}catch(e){fjMsg("Not applied. That isn't valid JSON: "+esc(e.message),1);return false}
+ if(!F||typeof F!=="object"||Array.isArray(F)){fjMsg("Not applied. This box holds one flow: an object with id, name, status, steps and connections. To edit several flows at once, use the box at the bottom.",1);return false}
+ const old=edFlow(),ids=EDIT.list.map((f,i)=>i===EDIT.i?F.id:f.id);
+ const P=[...(ids.filter(id=>id===F.id).length>1?[`Flow id "${F.id}" is already used by another flow.`]:[]),...flowProblems(F,ids)];
+ if(P.length){fjMsg("Not applied. "+problemList(P),1);return false}
+ fjPending=false;ta.value=flowText(F);ta.scrollLeft=0; // pasted one-line JSON leaves the box scrolled far right
+ $("#ed-fjname").textContent=F.name||F.id;
+ if(flowText(old)===flowText(F)){fjMsg("No changes to apply.");drawEdBar();return true}
+ EDIT.list[EDIT.i]=F;renameFlow(old.id,F.id);
+ if(old.id!==F.id)history.replaceState(null,"","#edit/"+encodeURIComponent(F.id));
+ markDirty();drawEdTop();drawEdBar();fjMsg("Applied to your draft. Press Save to keep it in this browser.");
+ return true;
+}
 function drawEdBar(){
- $("#ed-bar").innerHTML=`<span class="ed-state">${EDIT.dirty?"Unsaved changes":"No unsaved changes"}</span><button class="wf-btn" data-act="save"${EDIT.dirty?"":" disabled"}>Save</button><button class="wf-btn" data-act="discard"${EDIT.dirty?"":" disabled"}>Discard changes</button><button class="wf-btn" data-act="download">Download config file</button><button class="wf-btn" data-act="reset"${ED.flows?"":" disabled"}>Reset to config file</button>`;
+ const pend=ED_MODE==="json"&&fjPending,can=EDIT.dirty||pend;
+ $("#ed-bar").innerHTML=`<span class="ed-state">${pend?"JSON not applied yet":EDIT.dirty?"Unsaved changes":"No unsaved changes"}</span><button class="wf-btn" data-act="save"${can?"":" disabled"}>Save</button><button class="wf-btn" data-act="discard"${EDIT.dirty?"":" disabled"}>Discard changes</button><button class="wf-btn" data-act="download">Download config file</button><button class="wf-btn" data-act="reset"${ED.flows?"":" disabled"}>Reset to config file</button>`;
 }
 /* All flows as JSON, starting with what the form shows now (unsaved changes included) */
 function drawEdJson(){
@@ -89,7 +121,9 @@ function renameFlow(oldId,newId){
  EDIT.list.forEach(f=>f.steps.forEach(s=>{if(s.opensFlow===oldId)s.opensFlow=newId}));
 }
 function onEditInput(e){
- const el=e.target;if(!el.dataset||!el.dataset.p)return;
+ const el=e.target;
+ if(el.id==="ed-fj"){if(!fjPending){fjPending=true;drawEdBar()}fjMsg("");return}
+ if(!el.dataset||!el.dataset.p)return;
  setPath(el.dataset.p,readField(el));markDirty();
  if(e.type!=="change")return;
  const p=el.dataset.p;
@@ -101,6 +135,10 @@ function onEditInput(e){
 /* ---- buttons ---- */
 function uniqueId(base,used){let id=base,n=2;while(used.includes(id))id=base+"-"+n++;return id}
 const ACTIONS={
+ "mode-fields"(){ED_MODE="fields";drawEdTop();drawEdBody()},
+ "mode-json"(){ED_MODE="json";drawEdTop();drawEdBody()},
+ "fj-apply"(){applyFlowJson()},
+ "fj-revert"(){$("#ed-fj").value=flowText(edFlow());fjPending=false;fjMsg("");drawEdBar()},
  "new-flow"(){EDIT.list.push({id:uniqueId("new-flow",EDIT.list.map(f=>f.id)),name:"New flow",status:"draft",summary:"",steps:[{id:"start",title:"Start",type:"start",category:"start",column:"middle",row:0}],connections:[]});EDIT.i=EDIT.list.length-1;markDirty();drawEdit([])},
  "del-flow"(){const F=edFlow();if(!confirm(`Delete the flow "${F.name||F.id}"? It's only gone once you save.`))return;EDIT.list.splice(EDIT.i,1);EDIT.list.forEach(f=>f.steps.forEach(s=>{if(s.opensFlow===F.id)delete s.opensFlow}));EDIT.i=0;markDirty();drawEdit([])},
  "export-one"(){const F=edFlow();exportFlows([F],(F.id||"flow")+".flow.json")},
@@ -114,7 +152,14 @@ const ACTIONS={
  reset(){if(!confirm("Go back to the flows in config/flows.config.js? Your saved flow edits in this browser are removed."))return;ED.flows=null;ED.flowsSaved=null;save();loadFlows();EDIT=null;drawEdit([]);edMsg("Back to the config file.")},
  download(){const P=flowsProblems(EDIT.list);if(P.length){edMsg(problemList(P),1);return}downloadConfigFile(EDIT.list);edMsg("Downloaded flows.config.js. Replace <code>config/flows.config.js</code> with it and commit to make these the defaults.")}
 };
-function onEditClick(e){const b=e.target.closest("[data-act]");if(b&&ACTIONS[b.dataset.act])ACTIONS[b.dataset.act](b)}
-function onEditPick(e){if(e.target.id!=="ed-pick")return;EDIT.i=+e.target.value;history.replaceState(null,"","#edit/"+encodeURIComponent(edFlow().id));drawEdBody();edMsg("")}
-{const V=$("#v-edit");V.addEventListener("input",onEditInput);V.addEventListener("change",e=>{onEditPick(e);onEditInput(e)});V.addEventListener("click",onEditClick)}
+/* Actions that don't need the JSON box applied first: they redo or throw away its text. */
+const NO_FLUSH=new Set(["mode-json","fj-apply","fj-revert","del-flow","discard","reset"]);
+function onEditClick(e){const b=e.target.closest("[data-act]");if(!b||!ACTIONS[b.dataset.act])return;
+ if(!NO_FLUSH.has(b.dataset.act)&&!applyFlowJson())return; // keep the user's JSON until it's fixed
+ ACTIONS[b.dataset.act](b)}
+function onEditPick(e){if(e.target.id!=="ed-pick")return;
+ if(!applyFlowJson()){e.target.value=EDIT.i;return}
+ EDIT.i=+e.target.value;history.replaceState(null,"","#edit/"+encodeURIComponent(edFlow().id));drawEdBody();edMsg("")}
+{const V=$("#v-edit");V.addEventListener("input",onEditInput);V.addEventListener("change",e=>{onEditPick(e);onEditInput(e)});V.addEventListener("click",onEditClick);
+ V.addEventListener("keydown",e=>{if(e.target.id==="ed-fj"&&e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();applyFlowJson()}})}
 registerView("edit",drawEdit);

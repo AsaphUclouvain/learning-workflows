@@ -72,3 +72,12 @@
 **What:** removed every thick decorative border (left, top or bottom) on the banner, flow cards, step panel, next-step and connection blocks, warnings, examples and the step list; the active flow tab uses a light tint instead of a thick underline. Kinds of connection keep their colour through a thin full border, dashed for "fails" and dotted for "loop".
 
 **Why:** you asked for them gone.
+
+## D10. One flow as JSON on the Edit tab, behind a Fields / JSON switch
+
+**What:** a **Fields / JSON** switch beside the flow picker shows the current flow either as the form or as one JSON box. **Apply** (or Ctrl + Enter) checks the box with the same checks as the rest of the site (plus "id already used by another flow") and puts the flow in the same draft the form edits. **Save**, **Download config file**, changing flow, adding a flow and switching back to Fields apply the box first, and stop with the problems listed when it doesn't pass, so typed JSON is never lost or saved half-checked. Changing the flow's id here also updates other flows' `opensFlow` links, as the form does. The all-flows JSON box at the bottom stays.
+
+**Why:** you asked to edit a flow as JSON as well as with fields. One draft for both means the form, the JSON box, the bottom box and browser storage can't disagree.
+
+**Rejected:** the JSON box beside the form in two columns (too narrow for both on a laptop, and impossible on a phone); applying on every keystroke (half-typed JSON is always invalid, so the box would shout while you type); a separate Save for the JSON box (two ways to save the same draft).
+

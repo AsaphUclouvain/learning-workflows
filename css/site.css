@@ -225,6 +225,15 @@ body.wf .wf-cardshead h2{margin:0}
 /* ---- Edit page: plain input fields ---- */
 .ed-top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin:0 0 12px}
 .ed-top .ed-f{min-width:220px}
+.ed-mode{display:inline-flex;border:1px solid var(--wf-rule);border-radius:10px;overflow:hidden;margin:3px 4px 3px 0;background:var(--wf-card)}
+.ed-modeb{font:600 13.5px var(--wf-sans);padding:8px 14px;border:0;background:transparent;color:var(--wf-muted);cursor:pointer}
+.ed-modeb+.ed-modeb{border-left:1px solid var(--wf-rule)}
+.ed-modeb[aria-pressed="true"]{background:var(--wf-ink);color:var(--wf-bg)}
+.ed-modeb:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.ed-fjnote{margin:0 0 8px}
+.ed-fj{min-height:60vh}
+.ed-fjbar{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin-top:6px}
+.ed-fjbar .wf-jsonmsg{flex:1 1 240px;min-width:0}
 .ed-card{border:1px solid var(--wf-rule);border-radius:14px;background:var(--wf-card);padding:10px 14px 12px;margin:0 0 10px;min-width:0}
 .ed-card legend{font:700 11.5px var(--wf-mono);text-transform:uppercase;letter-spacing:.07em;color:var(--wf-muted);padding:0 6px}
 .ed-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 10px;align-items:end}
