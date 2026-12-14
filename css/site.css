@@ -285,6 +285,19 @@ body.wf .ln-meta a.wf-tag{text-decoration:none;color:var(--c-understand);border-
 .ln-del{color:var(--no)}
 .ln-empty{margin:4px 0}
 .ln-io{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;margin:18px 0 0}
+.ln-sync{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font:13px/1.5 var(--wf-sans);color:var(--wf-muted);margin:0 0 10px}
+.ln-sync:empty{display:none}
+.ln-sync .bad{color:var(--no)}
+.ln-local{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 6px;color:var(--wf-ink)}
+.ln-local .wf-btn{font-size:12.5px;padding:5px 10px}
+button.ln-link{font:inherit;font-weight:600;color:var(--accent);background:none;border:0;padding:2px 0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+button.ln-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.ln-only{font:600 11px var(--wf-sans);padding:1px 7px;border-radius:999px;border:1px dashed var(--wf-muted);color:var(--wf-muted)}
+.ln-set{margin:18px 0 0;border:1px solid var(--wf-rule);border-radius:14px;background:var(--wf-card);padding:8px 14px}
+.ln-set summary{cursor:pointer;font:600 13.5px var(--wf-sans);color:var(--wf-muted);padding:2px 0}
+.ln-set[open] summary{margin-bottom:4px}
+.ln-set p{margin:4px 0 6px}
+.ln-set .ln-fields{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
 /* markdown inside a note or the preview */
 .ln-body{font:14.5px/1.6 var(--wf-sans);overflow-wrap:anywhere}
 .ln-body>:first-child{margin-top:8px}.ln-body>:last-child{margin-bottom:6px}
@@ -301,4 +314,4 @@ body.wf .ln-body h1{font-size:21px}body.wf .ln-body h2{font-size:19px}body.wf .l
 .ln-body img{max-width:100%;height:auto}
 .ln-body hr{border:0;height:1px;background:var(--wf-rule);margin:12px 0}
 .md-plain{white-space:pre-wrap;font:13.5px/1.5 var(--wf-mono);margin:8px 0}
-@media (max-width:600px){.ln-fields{grid-template-columns:minmax(0,1fr)}.ln-cap{padding:10px 12px 8px}.ln-hint{display:none}.ln-q{width:100%}}
+@media (max-width:600px){.ln-fields,.ln-set .ln-fields{grid-template-columns:minmax(0,1fr)}.ln-cap{padding:10px 12px 8px}.ln-hint{display:none}.ln-q{width:100%}}

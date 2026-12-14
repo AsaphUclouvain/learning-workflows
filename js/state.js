@@ -8,8 +8,10 @@
      grow   your notes from books (the notes box on Grow)
      flows  edited flows (config shape) null = config/flows.config.js
      flowsSaved  when the flows were last saved in this browser
-     learned  your notes on the Learned page, a list of
-              {id, md, tag?, link?, created, updated?} (md is raw markdown) */
+     learned  Learned notes kept only in this browser (not in the repo yet), a list of
+              {id, md, tag?, link?, created, updated?} (md is raw markdown).
+              The shared notes, the sync settings and the draft have their own keys:
+              see js/learnedsync.js. */
 const LS="wf-edits-v1";
 const blankEdits=()=>({min:{},notes:{},res:null,grow:"",growPage:null,site:null,flows:null,flowsSaved:null,learned:[]});
 let ED=blankEdits();

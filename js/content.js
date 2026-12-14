@@ -65,7 +65,7 @@ function siteProblems(C){
  if(!isObj(C.home))P.push("home must be an object.");else{for(const k of ["stuck","stuckFlow","flowsHeading","notesHeading"])if(C.home[k]!=null&&!isStr(C.home[k]))P.push(`home.${k} must be text.`);if(C.home.notes!=null&&!strList(C.home.notes))P.push("home.notes must be a list of text.")}
  if(!isObj(C.flowBanner)||!isStr(C.flowBanner.confirmed||"")||!isStr(C.flowBanner.draft||""))P.push("flowBanner must be {confirmed, draft}.");
  if(!isObj(C.sources)||!strList(C.sources.items||[]))P.push("sources must be {heading, items}.");
- if(C.learned!=null&&!(isObj(C.learned)&&isStr(C.learned.heading||"")&&isStr(C.learned.intro||"")))P.push("learned must be {heading, intro}.");
+ if(C.learned!=null&&!(isObj(C.learned)&&isStr(C.learned.heading||"")&&isStr(C.learned.intro||"")&&isStr(C.learned.workerUrl||"")))P.push("learned must be {heading, intro, workerUrl}.");
  editorProblems(C,P);return P;
 }
 

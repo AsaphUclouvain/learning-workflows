@@ -1,0 +1,13 @@
+# Cloudflare Worker that commits Learned notes to data/learned.json.
+# Deploy: see worker/README.md. Secrets (GITHUB_TOKEN, PASSPHRASE) are set
+# with `npx wrangler secret put`, never written here.
+name = "learned-sync"
+main = "learned-sync.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+REPO = "AsaphUclouvain/learning-workflows"
+BRANCH = "main"
+FILE = "data/learned.json"
+# Pages allowed to call the Worker. Add yours when you test locally.
+ALLOWED_ORIGINS = "https://asaphuclouvain.github.io,http://localhost:8000,http://127.0.0.1:8000"

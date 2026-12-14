@@ -100,3 +100,18 @@
 **What:** `problemList` moved from `js/views/edit.js` to `js/state.js`; the JSON boxes and the Learned import use it too, instead of their own copy of the same list markup. The JSON boxes now show up to 15 problems instead of 12, with the same "Fix these first" heading as the Edit tab.
 
 **Why:** three copies of one message would drift.
+
+## D13. Learned notes synced through the repo, committed by a Cloudflare Worker
+
+**What:** shared Learned notes live in `data/learned.json` (`{"learned": [...]}`) on `main`. A Cloudflare Worker (`worker/learned-sync.js`) holds a fine-grained GitHub token (this repo only, Contents read and write) as a secret and commits each change: add, edit, delete, or upload a batch (merged by id). Saving needs a passphrase, checked against another Worker secret; only `ALLOWED_ORIGINS` may call it. Each change is applied to the latest file and committed with its sha; if another device saved in between, the Worker reads again and redoes the change (up to 4 tries). The page reads notes from the Worker (`GET /notes`, straight from GitHub), falls back to the `data/learned.json` Pages serves, then to the last list kept in this browser, and says which one it shows. Notes in `ED.learned` are now the ones kept only in this browser (older notes, imports, a save that failed and you chose to keep); they're marked and have an **Upload to the repo** button. The box is also kept as a draft in localStorage. The Worker address is `learned.workerUrl` in the site config or per browser in Sync settings; the passphrase is per browser (remembered only if you tick it) under its own key, never in Export edits.
+
+**Why:** you wanted notes typed on the phone to show on the laptop. Building the page from JSON in the repo keeps the site static on GitHub Pages and the notes versioned in git, with no database or account system. A browser can't keep a token secret, so something in between has to; a Worker is one file, and free for this use. Reading through the Worker avoids waiting for Pages to rebuild after each save.
+
+**Rejected:**
+- *A token typed into the page and kept in localStorage:* any script on the page, or anyone with the device, gets write access to the repo, and it would have to be typed on each device anyway.
+- *A GitHub Action triggered by a form:* triggering it (repository_dispatch) needs a token too, so it moves the problem without solving it; it's also slower.
+- *A hosted database with logins (Supabase, Firebase):* an account system and a second source of truth for a one-person notes page; the notes wouldn't be in the repo.
+- *The page sending the whole notes file on each save:* two devices would overwrite each other. The Worker gets one change at a time and applies it to the latest file.
+- *Waiting for GitHub Pages after each save:* a few minutes per note. The Worker's answer already holds the new list.
+- *Sharing one checking function between the page and the Worker:* the page is classic scripts with no build step and the Worker is a module; the Worker's checks (`noteProblems`) repeat the page's `learnedProblems` rules, plus size limits, and the Worker can't trust the page anyway.
+- *Making the Worker private for reading too:* the repo is public, so the notes are readable on GitHub anyway; a read passphrase would only add a step.
