@@ -16,6 +16,8 @@
      flowBanner.confirmed / .draft   the line above a confirmed / draft flow
      footer         the line before the export / import buttons
      sources        heading and bullet points at the bottom
+     learned        heading and intro of the Learned page (the notes
+                    themselves are saved in your browser, not here)
      editor         heading and intro of the JSON box on Home
    ===================================================================== */
 
@@ -39,7 +41,7 @@ const SITE_CONFIG = {
     "confirmed": "**Your confirmed flow.** Steps you described are marked \"your step\"; anything I added is marked \"suggestion\" with a dashed border.",
     "draft": "**Draft for us to discuss.** These are my suggestions, not your agreed workflow. Tell me what you do now and I'll adapt it. Timers are editable defaults."
   },
-  "footer": "Your edits (timers, notes, resource lists, pages, flows) are saved in this browser only.",
+  "footer": "Your edits (timers, notes, resource lists, pages, flows, Learned notes) are saved in this browser only.",
   "sources": {
     "heading": "Sources and where to verify",
     "items": [
@@ -52,5 +54,6 @@ const SITE_CONFIG = {
       "Daily quote: [Quotable API (community mirror)](https://api.quotable.kurokeita.dev/api/quotes/random)"
     ]
   },
+  "learned": {"heading": "Learned", "intro": "Things you picked up on the spot: a JavaScript quirk, a SQL trick, an idea worth keeping. Write in markdown, add a tag and the link you learned it from."},
   "editor": {"heading": "Edit the site texts", "intro": "Change the header, these home page texts, the flow banners and the sources here. Saved in this browser."}
 };

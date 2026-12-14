@@ -16,7 +16,7 @@
 </header>
 
 <nav class="wf-nav" aria-label="Sections">
-<a href="#home" data-v="home">Home</a><a href="#flow/stuck" data-v="flow">Flows</a><a href="#resources" data-v="resources">Resources</a><a href="#grow" data-v="grow">Grow</a><a href="#edit" data-v="edit">Edit</a>
+<a href="#home" data-v="home">Home</a><a href="#flow/stuck" data-v="flow">Flows</a><a href="#resources" data-v="resources">Resources</a><a href="#grow" data-v="grow">Grow</a><a href="#learned" data-v="learned">Learned</a><a href="#edit" data-v="edit">Edit</a>
 <button class="wf-chip" id="chip" hidden aria-live="polite"></button>
 </nav>
 
@@ -43,6 +43,7 @@
 
 <section class="wf-view wf-sec" id="v-resources" hidden></section>
 <section class="wf-view wf-sec" id="v-grow" hidden></section>
+<section class="wf-view wf-sec" id="v-learned" hidden></section>
 <section class="wf-view wf-sec" id="v-edit" hidden></section>
 
 <div class="wf-tip" id="tip" role="tooltip" hidden></div>
@@ -63,6 +64,9 @@
 <script src="js/categories.js"></script>
 <script src="js/model.js"></script>
 <script src="js/content.js"></script>
+<script src="js/vendor/marked.umd.js"></script>
+<script src="js/vendor/purify.min.js"></script>
+<script src="js/markdown.js"></script>
 <script src="js/jsoneditor.js"></script>
 <script src="js/site.js"></script>
 <script src="js/router.js"></script>
@@ -77,6 +81,7 @@
 <script src="js/views/flow.js"></script>
 <script src="js/views/resources.js"></script>
 <script src="js/views/grow.js"></script>
+<script src="js/views/learned.js"></script>
 <script src="js/views/edit.js"></script>
 <script src="js/main.js"></script>
 </body></html>

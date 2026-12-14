@@ -93,7 +93,6 @@ function drawEdJson(){
  bindJsonEditor("flowj",{validate:flowsProblems,save:o=>saveFlows(o),restore:()=>{ED.flows=null;ED.flowsSaved=null;save();loadFlows()},redraw:()=>{const id=edFlow()&&edFlow().id;EDIT=null;drawEdit([id])}});
 }
 function edMsg(html,bad){const m=$("#ed-msg");m.hidden=!html;m.className="ed-msg"+(bad?" bad":"");m.innerHTML=html||""}
-const problemList=P=>`<b>Fix these first:</b><ul>${P.slice(0,15).map(x=>`<li>${esc(x)}</li>`).join("")}${P.length>15?`<li>and ${P.length-15} more</li>`:""}</ul>`;
 let jsonSync=0;
 function markDirty(){if(!EDIT.dirty){EDIT.dirty=true;drawEdBar()}edMsg("");clearTimeout(jsonSync);jsonSync=setTimeout(()=>{const j=document.getElementById("flowj-j");if(j&&document.activeElement!==j)j.value=JSON.stringify(EDIT.list,null,2)},300)}
 

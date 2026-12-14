@@ -81,3 +81,22 @@
 
 **Rejected:** the JSON box beside the form in two columns (too narrow for both on a laptop, and impossible on a phone); applying on every keystroke (half-typed JSON is always invalid, so the box would shout while you type); a separate Save for the JSON box (two ways to save the same draft).
 
+
+## D11. A Learned tab for quick notes, kept as raw markdown
+
+**What:** a sixth tab, **Learned**, between Grow and Edit. At the top, one capture box: a markdown text area (with a Write / Preview switch), a tag field that suggests the tags you already use, and an optional source link. Save or Ctrl + Enter adds the note and keeps the tag for the next one. Below, the notes, newest first, drawn as HTML, with tag chips (`#learned/<tag>`), a search over the note's words, and Edit / Delete on each. Notes live in `ED.learned` as `{id, md, tag?, link?, created, updated?}`, so Export / Import edits in the footer carry them; the page also has its own **Export / Import notes JSON** (`{"learned": [...]}`, merged by id, checked first like flows). The page heading and intro are `learned` in `config/site.config.js`.
+
+**Why:** you wanted to write down a JavaScript or SQL insight in seconds, with titles and formatting, and to keep it. Raw markdown is what you type and what you'd want back in an export; HTML is only how it looks. The capture box is built once, so a half-typed note survives switching tag filters.
+
+**Rejected:**
+- *Storing the rendered HTML:* the note couldn't be edited as you wrote it, and the HTML would freeze today's rendering.
+- *Notes in a config file like the flows:* these are written daily, on the spot; a commit per note is too slow. Export gives a file when you want one.
+- *Loading marked from a CDN:* the page must work opened from disk and offline, so marked and DOMPurify are local copies in `js/vendor/`.
+- *marked without a sanitizer:* an imported notes file could carry a script or an `onerror` handler. DOMPurify removes them (checked: an `<img onerror>`, a `<script>` and a `javascript:` link all stripped).
+- *Searching the raw markdown:* "true in JS" wouldn't find `**true** in JS`. The search reads the note's words without the markdown symbols.
+
+## D12. One problem-list helper
+
+**What:** `problemList` moved from `js/views/edit.js` to `js/state.js`; the JSON boxes and the Learned import use it too, instead of their own copy of the same list markup. The JSON boxes now show up to 15 problems instead of 12, with the same "Fix these first" heading as the Edit tab.
+
+**Why:** three copies of one message would drift.

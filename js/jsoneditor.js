@@ -11,7 +11,7 @@ function bindJsonEditor(id,o){
  const msg=(t,bad)=>{const m=document.getElementById(id+"-m");if(m){m.innerHTML=t;m.classList.toggle("bad",!!bad)}};
  document.getElementById(id+"-s").onclick=()=>{
   let obj;try{obj=JSON.parse(document.getElementById(id+"-j").value)}catch(e){msg("That isn't valid JSON: "+esc(e.message),1);return}
-  const P=o.validate(obj);if(P.length){msg("Not saved. Fix these first:<ul>"+P.slice(0,12).map(p=>`<li>${esc(p)}</li>`).join("")+(P.length>12?`<li>and ${P.length-12} more</li>`:"")+"</ul>",1);return}
+  const P=o.validate(obj);if(P.length){msg("Not saved. "+problemList(P),1);return}
   o.save(obj);o.redraw();msg("Saved.");
  };
  document.getElementById(id+"-r").onclick=()=>{if(!confirm("Go back to the defaults from the config file? Your saved changes here are removed."))return;o.restore();o.redraw();msg("Back to the defaults.")};
